@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEY! Moments | Our Community Gallery</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f7f3;
+  color: #183b37;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+header {
+  background: #102b29;
+  padding: 18px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.brand small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  color: #d5deda;
+}
+
+.back-link {
+  color: #e9bd72;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  background: #183b37;
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.kicker {
+  color: #e9bd72;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 6vw, 55px);
+  margin-bottom: 18px;
+}
+
+.hero p {
+  color: #d5e1dc;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.gallery-section {
+  padding: 65px 0;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.gallery-heading h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.gallery-heading p {
+  color: #65736d;
+  line-height: 1.7;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 35px;
+}
+
+.filters button {
+  border: 1px solid #d8ded8;
+  background: white;
+  color: #183b37;
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.filters button.active,
+.filters button:hover {
+  background: #183b37;
+  color: white;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-caption {
+  padding: 16px;
+}
+
+.gallery-caption h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.gallery-caption p {
+  font-size: 13px;
+  color: #65736d;
+  line-height: 1.6;
+}
+
+.share-section {
+  background: #183b37;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.share-section h2 {
+  color: #e9bd72;
+  margin-bottom: 15px;
+}
+
+.share-section p {
+  color: #d5e1dc;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.btn {
+  display: inline-block;
+  background: #e9bd72;
+  color: #183b37;
+  padding: 14px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  background: #102b29;
+  color: #c5d1cc;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.92);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 38px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media(max-width: 800px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 550px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item img {
+    height: 260px;
+  }
+
+  .hero {
+    padding: 55px 20px;
+  }
+}
+.brand img {
+  filter: brightness(0) invert(1);
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="index.html" class="brand">
+  <img src="hey-logo.png" alt="HEY! Initiative Logo">
+</a>
+
+    <a href="index.html" class="back-link">← Back to website</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="kicker">Our community · Our stories</div>
+  <h1>HEY! Moments 💛</h1>
+  <p>
+    Every connection tells a story. Explore moments of togetherness,
+    kindness, community and hope.
+  </p>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+
+    <div class="gallery-heading">
+      <h2>Memories that bring us together</h2>
+      <p>Celebrating the little moments that make a big difference.</p>
+    </div>
+
+    <div class="filters">
+      <button class="active" data-filter="all">All moments</button>
+      <button data-filter="community">Community</button>
+      <button data-filter="connection">Connection</button>
+      <button data-filter="awareness">Awareness</button>
+    </div>
+
+    <div class="gallery-grid">
+
+      <article class="gallery-item" data-category="community">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85" alt="Friends together">
+        <div class="gallery-caption">
+          <h3>Stronger Together</h3>
+          <p>Beautiful moments shared in community.</p>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="connection">
+        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85" alt="People connecting">
+        <div class="gallery-caption">
+          <h3>Moments of Connection</h3>
+          <p>Building friendships and meaningful connections.</p>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="community">
+        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=85" alt="Community gathering">
+        <div class="gallery-caption">
+          <h3>Shared Moments</h3>
+          <p>Making memories together.</p>
+        </div>
+      </article>
+
+      <article class="gallery-item" data-category="awareness">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85" alt="Friends sharing time">
+        <div class="gallery-caption">
+          <h3>Every Voice Matters</h3>
+          <p>Creating space for understanding and awareness.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="share-section">
+  <h2>Have a HEY! moment to share?</h2>
+  <p>
+    We'd love to celebrate our community with you.
+    Submit your photos for review before they are added to our gallery.
+  </p>
+  <a class="btn"
+     href="mailto:heyinitiativeke@gmail.com?subject=HEY%20Moments%20Photo%20Submission">
+    Submit your photos →
+  </a>
+</section>
+
+<footer>
+  © <span id="year"></span> HEY! Initiative. Made with care. 💛
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close image">&times;</button>
+  <img src="" alt="Enlarged gallery photograph" id="lightboxImage">
+</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const filterButtons = document.querySelectorAll(".filters button");
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    const filter = button.dataset.filter;
+
+    galleryItems.forEach(item => {
+      item.style.display =
+        filter === "all" || item.dataset.category === filter
+          ? "block"
+          : "none";
+    });
+  });
+});
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+document.querySelectorAll(".gallery-item img").forEach(img => {
+  img.addEventListener("click", () => {
+    lightboxImage.src = img.src;
+    lightbox.classList.add("open");
+  });
+});
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightboxImage.src = "";
+}
+
+document.querySelector(".lightbox-close")
+  .addEventListener("click", closeLightbox);
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeLightbox();
+});
+</script>
+
+</body>
+</html>

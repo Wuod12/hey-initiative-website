@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="HEY! Mental Health & Emotional Support Initiative — a community where every story matters and no one has to carry everything alone.">
+<title>HEY! — A little support can make a big difference</title>
+<style>
+:root {
+  --site-primary: #24564D;
+  --site-on-primary: #FFFFFF;
+  --site-secondary: #E8B96C;
+  --site-on-secondary: #29251E;
+  --site-background: #F8F6F0;
+  --site-on-background: #1F2E2B;
+  --site-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --site-font-heading: ui-serif, Georgia, "Times New Roman", serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --surface: light-dark(#FFFFFF, #1D2926);
+  --surface-soft: light-dark(#EEF2EC, #253630);
+  --text-muted: light-dark(#65736D, #B2C0B9);
+  --border: light-dark(#DDE4DC, #40524B);
+  --shadow: 0 18px 54px rgba(24, 48, 41, .12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; color-scheme: light dark; }
+body { margin: 0; background: var(--site-background); color: var(--site-on-background); font-family: var(--site-font-body); }
+button, input, textarea, select { font: inherit; }
+a { color: inherit; }
+#app { width: 100%; min-height: 100vh; overflow: hidden; background-color: var(--site-background); color: var(--site-on-background); border-radius: 0; position: relative; }
+.container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: calc(18px * var(--site-spacing-scale)) 0; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.06em; text-decoration: none; font-size: 1.35rem; }
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 14px; background: var(--site-secondary); color: var(--site-on-secondary); font-size: 1.05rem; letter-spacing: -.08em; transform: rotate(-5deg); }
+.brand small { display: block; font-size: .56rem; letter-spacing: .13em; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-top: -3px; }
+.nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; font-weight: 650; color: var(--text-muted); }
+.nav-links a { text-decoration: none; transition: color .2s ease; }
+.nav-links a:hover { color: var(--site-primary); }
+.nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: calc(999px * var(--site-radius-scale)); padding: 13px 20px; background: var(--site-primary); color: var(--site-on-primary); font-weight: 750; text-decoration: none; cursor: pointer; transition: transform .2s ease, filter .2s ease; }
+.nav-cta:hover, .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn.secondary { background: var(--surface); color: var(--site-on-background); border: 1px solid var(--border); }
+.btn.gold { background: var(--site-secondary); color: var(--site-on-secondary); }
+.menu-toggle { display:none; border:1px solid var(--border); background:var(--surface); color:var(--site-on-background); border-radius:12px; width:42px;height:42px; cursor:pointer; }
+.hero { display: grid; grid-template-columns: 1.04fr .96fr; gap: 48px; align-items: center; padding: calc(58px * var(--site-spacing-scale)) 0 calc(86px * var(--site-spacing-scale)); }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--site-primary); background: var(--surface-soft); padding: 8px 13px; border-radius: 999px; font-size: .75rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #D28B48; box-shadow: 0 0 0 4px rgba(210,139,72,.14); }
+h1,h2,h3 { font-family: var(--site-font-heading); font-weight: 600; letter-spacing: -.045em; }
+h1 { font-size: calc(clamp(3.3rem, 6vw, 5.65rem) * var(--site-heading-scale)); line-height: .99; margin: 23px 0 22px; max-width: 650px; }
+.accent { color: var(--site-primary); font-style: italic; }
+.hero-copy { font-size: 1.08rem; line-height: 1.8; max-width: 535px; color: var(--text-muted); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.micro-note { margin-top: 18px; font-size: .78rem; color: var(--text-muted); display:flex; gap:8px; align-items:center; }
+.hero-art { position: relative; min-height: 490px; display:grid; place-items:center; }
+.art-blob { position:absolute; width: min(100%, 480px); aspect-ratio: 1; border-radius: 46% 54% 59% 41% / 45% 43% 57% 55%; background: #E8EDE3; transform: rotate(-8deg); opacity: var(--site-decoration-opacity); }
+.art-photo { position: relative; width: min(88%, 410px); height: 440px; border-radius: 48% 48% 28px 28px; overflow:hidden; box-shadow: var(--shadow); background: #D6E0D5; }
+.art-photo img { width:100%;height:100%;object-fit:cover;display:block; }
+.art-photo:after { content:""; position:absolute; inset:48% 0 0; background:linear-gradient(transparent,rgba(17,37,31,.42)); }
+.floating-note { position:absolute; z-index:2; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:15px 18px; box-shadow:var(--shadow); max-width:205px; }
+.floating-note strong { display:block; font-family:var(--site-font-heading); font-size:1.22rem; }
+.floating-note span { display:block; font-size:.76rem; color:var(--text-muted); margin-top:4px; line-height:1.5; }
+.note-one { top:62px; left:-4px; transform:rotate(-4deg); }
+.note-two { right:-3px; bottom:35px; transform:rotate(3deg); }
+.note-icon { display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:#F5E4C7;margin-bottom:8px;font-size:1rem; }
+.photo-caption { position:absolute; z-index:2; color:white; left:28px; bottom:24px; font-family:var(--site-font-heading); font-size:1.35rem; }
+.strip { background:var(--site-primary); color:var(--site-on-primary); padding:19px 0; }
+.strip-inner { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:20px 48px; text-align:center; }
+.strip-item { display:flex; align-items:center; gap:10px; font-size:.88rem; font-weight:650; }
+.strip-item b { color:var(--site-secondary); font-size:1.1rem; }
+.section { padding: calc(88px * var(--site-spacing-scale)) 0; }
+.section-head { max-width:660px; margin:0 auto 42px; text-align:center; }
+.kicker { font-size:.74rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; color:#A06E36; }
+h2 { font-size:calc(clamp(2.35rem,4.3vw,3.8rem) * var(--site-heading-scale)); line-height:1.08; margin:13px 0 16px; }
+.section-head p { color:var(--text-muted); line-height:1.75; margin:0; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:calc(24px * var(--site-radius-scale)); padding:28px; min-height:240px; transition:transform .22s ease, box-shadow .22s ease; }
+.card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
+.card-icon { width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:var(--surface-soft);font-size:1.35rem;margin-bottom:24px; }
+.card h3 { font-size:1.55rem; margin:0 0 10px; }
+.card p { color:var(--text-muted);font-size:.92rem;line-height:1.7;margin:0; }
+.card-link { display:inline-flex;align-items:center;gap:6px;margin-top:18px;text-decoration:none;color:var(--site-primary);font-weight:800;font-size:.84rem; }
+.story-panel { display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center;background:var(--surface-soft);border-radius:calc(32px * var(--site-radius-scale));padding:48px; }
+.story-art { min-height:330px;position:relative;border-radius:24px;overflow:hidden;background:#D4DED3; }
+.story-art img { width:100%;height:100%;min-height:330px;object-fit:cover;display:block; }
+.story-copy h2 { margin-top:12px; }
+.story-copy p { line-height:1.8;color:var(--text-muted); }
+.quote { border-left:3px solid var(--site-secondary);padding:4px 0 4px 18px;margin:24px 0;font-family:var(--site-font-heading);font-size:1.35rem;line-height:1.45; }
+.support-section { background:var(--site-primary); color:var(--site-on-primary); position:relative; }
+.support-section .kicker { color:var(--site-secondary); }
+.support-section .section-head p { color:rgba(255,255,255,.72); }
+.support-wrap { display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start; }
+.support-intro h2 { margin-top:12px; }
+.support-intro p { color:rgba(255,255,255,.72);line-height:1.8; }
+.support-box { background:var(--surface);color:var(--site-on-background);border-radius:calc(25px * var(--site-radius-scale));padding:30px; }
+.support-box label { display:block;font-weight:780;font-size:.85rem;margin:18px 0 8px; }
+.support-box label:first-child { margin-top:0; }
+.support-box select, .support-box textarea, .join-form input { width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--site-on-background);outline:none; }
+.support-box select:focus, .support-box textarea:focus, .join-form input:focus { border-color:var(--site-primary);box-shadow:0 0 0 3px rgba(36,86,77,.12); }
+.support-box textarea { min-height:82px;resize:vertical; }
+.support-result { display:none;margin-top:18px;padding:17px;border-radius:14px;background:var(--surface-soft);line-height:1.65;font-size:.9rem; }
+.support-result.show { display:block; }
+.support-result strong { display:block;margin-bottom:5px; }
+.safety-note { font-size:.76rem;color:var(--text-muted);line-height:1.55;margin:14px 0 0; }
+.get-involved { display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center; }
+.involved-list { display:grid;gap:16px;margin-top:28px; }
+.involved-item { display:flex;gap:13px;align-items:flex-start; }
+.check { flex:0 0 27px;height:27px;border-radius:9px;background:#E8B96C;color:#29251E;display:grid;place-items:center;font-weight:900; }
+.involved-item strong { display:block;margin-bottom:4px; }
+.involved-item p { margin:0;color:var(--text-muted);font-size:.88rem;line-height:1.55; }
+.join-card { background:var(--surface);border:1px solid var(--border);border-radius:calc(26px * var(--site-radius-scale));padding:30px;box-shadow:var(--shadow); }
+.join-card h3 { font-size:1.85rem;margin:0 0 8px; }
+.join-card p { color:var(--text-muted);line-height:1.6;font-size:.9rem;margin:0 0 22px; }
+.join-form { display:grid;gap:12px; }
+.join-form .btn { width:100%; }
+.form-message { font-size:.82rem;color:var(--site-primary);font-weight:700;min-height:20px; }
+.faq { max-width:800px;margin:0 auto;display:grid;gap:12px; }
+.faq details { background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 20px; }
+.faq summary { cursor:pointer;font-weight:780;list-style:none;display:flex;justify-content:space-between;gap:16px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary:after { content:"＋";color:var(--site-primary);font-size:1.15rem; }
+.faq details[open] summary:after { content:"−"; }
+.faq details p { color:var(--text-muted);line-height:1.7;margin:14px 0 2px;font-size:.9rem; }
+.final-cta { padding:70px 0;background:var(--site-secondary);color:var(--site-on-secondary);text-align:center; }
+.final-cta h2 { max-width:700px;margin:12px auto 18px; }
+.final-cta p { max-width:560px;margin:0 auto 25px;line-height:1.7;opacity:.78; }
+.final-cta .btn { background:var(--site-primary);color:var(--site-on-primary); }
+.footer { padding:35px 0 26px;background:#193F38;color:white; }
+.footer-top { display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:28px; }
+.footer p { color:rgba(255,255,255,.65);font-size:.84rem;line-height:1.65;max-width:400px; }
+.footer-links { display:flex;gap:18px;flex-wrap:wrap;font-size:.83rem;color:rgba(255,255,255,.75); }
+.footer-links a { text-decoration:none; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.17);padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:rgba(255,255,255,.55);font-size:.73rem; }
+.mobile-nav { display:none; }
+@media(max-width:850px) {
+ .nav-links { display:none; }.menu-toggle { display:block; }.nav-cta { display:none; }
+ .mobile-nav.open { display:grid;gap:0;padding:5px 0 18px;border-top:1px solid var(--border); }
+ .mobile-nav a { padding:12px 4px;text-decoration:none;color:var(--text-muted);font-weight:700; }
+ .hero { grid-template-columns:1fr;gap:18px;padding-top:48px; }.hero-art { min-height:420px; }.art-photo { height:375px; }
+ .cards { grid-template-columns:1fr 1fr; }.story-panel { grid-template-columns:1fr;gap:28px;padding:28px; }
+ .support-wrap,.get-involved { grid-template-columns:1fr;gap:30px; }
+}
+@media(max-width:560px) {
+ .container { width:min(100% - 32px,1160px); }.hero { padding-bottom:56px; }.hero-art { min-height:360px; }.art-photo { height:330px;width:84%; }
+ .note-one { left:-6px;top:32px; }.note-two { right:-5px;bottom:17px; }.floating-note { padding:12px;max-width:170px; }
+ .cards { grid-template-columns:1fr; }.card { min-height:unset; }.section { padding:65px 0; }.story-panel { padding:18px; }.story-art,.story-art img { min-height:245px; }
+ .support-box,.join-card { padding:22px; }.footer-top { flex-direction:column; }.strip-inner { gap:14px 22px; }
+}
+@media(prefers-reduced-motion:reduce) { html {scroll-behavior:auto;} *,*:before,*:after {transition:none!important;animation:none!important;} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="container">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="HEY Initiative home"><img src="hey-logo.png"
+     alt="HEY! Initiative Logo"
+     style="height:48px; width:auto; max-width:64px; object-fit:contain;">
+
+<span>
+  <small>Mental health & emotional support</small>
+</span></a>
+      <div class="nav-links"><a href="#about">About</a><a href="#programs">What we do</a><a href="#support">Find support</a><a href="#get-involved">Get involved</a></div>
+      <a class="nav-cta" href="#get-involved">Be part of HEY! <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </nav>
+    <div class="mobile-nav" id="mobileNav"><a href="#about">About</a><a href="#programs">What we do</a><a href="#support">Find support</a><a href="#get-involved">Get involved</a></div>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span> A community that cares</div>
+        <h1>You don't have to carry it <span class="accent">all alone.</span></h1>
+        <p class="hero-copy">Life can feel heavy sometimes. HEY! is a community built around listening, understanding and reminding one another that every feeling matters — and every person deserves support.</p>
+        <div class="hero-actions"><a class="btn" href="#support">Find a little support <span aria-hidden="true">→</span></a><a class="btn secondary" href="#about">Get to know us</a></div>
+        <div class="micro-note"><span aria-hidden="true">♡</span> A safe, welcoming space. No judgement. No pressure.</div>
+      </div>
+      <div class="hero-art" aria-label="A warm, welcoming community moment">
+        <div class="art-blob"></div>
+        <div class="floating-note note-one"><div class="note-icon">☀</div><strong>One day at a time.</strong><span>You are allowed to take things slowly.</span></div>
+        <div class="art-photo"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85" alt="Friends sharing a warm moment together"><div class="photo-caption">You belong here.</div></div>
+        <div class="floating-note note-two"><div class="note-icon">♡</div><strong>Your story matters.</strong><span>There is strength in being heard.</span></div>
+      </div>
+    </section>
+
+    <div class="strip"><div class="container strip-inner"><div class="strip-item"><b>♡</b> Listen without judgement</div><div class="strip-item"><b>✳</b> Connect through community</div><div class="strip-item"><b>☼</b> Grow at your own pace</div></div></div>
+
+    <section class="section container" id="about">
+      <div class="section-head"><div class="kicker">A little about us</div><h2>We believe being heard can change a day. <span class="accent">Sometimes a life.</span></h2><p>HEY! — the Mental Health & Emotional Support Initiative — is a community-first initiative creating room for honest conversations, emotional wellbeing and human connection.</p></div>
+      <div class="story-panel">
+        <div class="story-art"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85" alt="A group of friends gathered outdoors"></div>
+        <div class="story-copy"><div class="kicker">Our purpose</div><h2>Human connection, at the heart of everything.</h2><p>We want to make emotional support feel more approachable and accessible. Through community conversations, awareness, peer connection and practical signposting, we hope to make it easier to speak up and reach out.</p><div class="quote">“You don't need the perfect words. You just need a place to begin.”</div><p>We welcome people from different backgrounds and experiences, with a commitment to respect, privacy, inclusion and compassion.</p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="programs">
+      <div class="section-head"><div class="kicker">How we show up</div><h2>Small moments of support. <span class="accent">Stronger communities.</span></h2><p>Our programmes are designed to help people feel seen, connected and better informed — without pressure to share more than they want to.</p></div>
+      <div class="cards">
+        <article class="card"><div class="card-icon">☕</div><h3>Safe conversations</h3><p>Welcoming spaces where people can talk, listen and connect at their own pace, with kindness at the centre.</p><a class="card-link" href="#support">Explore support <span>→</span></a></article>
+        <article class="card"><div class="card-icon">🌱</div><h3>Awareness & learning</h3><p>Simple, relatable mental wellbeing information that helps break stigma and encourages healthy conversations.</p><a class="card-link" href="#get-involved">Learn with us <span>→</span></a></article>
+        <article class="card"><div class="card-icon">🤝</div><h3>Community connection</h3><p>Peer-led activities and community moments that remind us we do not have to navigate difficult seasons alone.</p><a class="card-link" href="#get-involved">Join the community <span>→</span></a></article>
+      </div>
+    </section>
+
+    <section class="section support-section" id="support">
+      <div class="container support-wrap">
+        <div class="support-intro"><div class="kicker">Start where you are</div><h2>What would feel helpful right now?</h2><p>You don't need to have everything figured out. Choose what feels closest, and we'll suggest a gentle next step. You can keep things general — you don't need to share private details here.</p><p>HEY! is a community initiative, not a clinical or emergency service. We can help you think about options and finding appropriate support.</p></div>
+        <div class="support-box">
+          <label for="supportNeed">I would like…</label>
+          <select id="supportNeed"><option value="talk">Someone to listen</option><option value="connect">To feel more connected</option><option value="learn">Information about mental wellbeing</option><option value="help">Help finding professional support</option><option value="volunteer">To support someone else</option></select>
+          <label for="supportContext">Anything you'd like us to keep in mind? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+          <textarea id="supportContext" placeholder="You can keep this brief. Please don't include sensitive personal details."></textarea>
+          <button class="btn" id="supportButton" type="button">Show me a next step <span>→</span></button>
+          <div class="support-result" id="supportResult" role="status" aria-live="polite"></div>
+          <p class="safety-note"><strong>Need urgent help?</strong> If you or someone else may be in immediate danger, contact local emergency services or go to the nearest hospital now. Do not wait for a reply from this website.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="get-involved">
+      <div class="get-involved">
+        <div><div class="kicker">There is room for you here</div><h2>Be part of a kinder, more connected community.</h2><p style="color:var(--text-muted);line-height:1.8">Meaningful change starts with people who care. Whether you have time, skills, ideas or simply a willingness to listen, there is a way to contribute.</p>
+          <div class="involved-list">
+            <div class="involved-item"><span class="check">✓</span><div><strong>Volunteer with us</strong><p>Help with community activities, outreach, events or coordination.</p></div></div>
+            <div class="involved-item"><span class="check">✓</span><div><strong>Partner with HEY!</strong><p>Bring your organisation, school, group or community idea to the table.</p></div></div>
+            <div class="involved-item"><span class="check">✓</span><div><strong>Spread the word</strong><p>Share a message, start a conversation and help make support easier to find.</p></div></div>
+          </div>
+        </div>
+        <div class="join-card"><h3>Let's stay connected.</h3><p>Share your interest and the HEY! team can follow up when the community contact process is ready.</p>
+          <form class="join-form" id="joinForm"><input id="joinName" type="text" placeholder="Your name" aria-label="Your name" required><input id="joinEmail" type="email" placeholder="Email address" aria-label="Email address" required><select id="joinInterest" aria-label="How would you like to be involved?"><option>Volunteer</option><option>Partner with HEY!</option><option>Attend community events</option><option>Share ideas or skills</option><option>Stay updated</option></select><button class="btn gold" type="submit">Register my interest <span>→</span></button><div class="form-message" id="formMessage" role="status" aria-live="polite"></div></form>
+          <p style="font-size:.74rem;margin:12px 0 0">Preview only: this demo does not send or store your details. Connect a secure form or email service before launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="faq">
+      <div class="section-head"><div class="kicker">A few things you may be wondering</div><h2>Good to know.</h2><p>Clear expectations help make community support safer and more welcoming.</p></div>
+      <div class="faq">
+        <details><summary>Is HEY! a therapy or counselling service?</summary><p>No. HEY! is a community emotional-support and awareness initiative. It does not diagnose, treat or replace professional mental-health care. We aim to encourage connection and help people find appropriate resources.</p></details>
+        <details><summary>Do I have to share my story to take part?</summary><p>Not at all. You can listen, learn, volunteer or simply be part of the community. Sharing is always your choice, and you can take part at your own pace.</p></details>
+        <details><summary>Who can be part of HEY!?</summary><p>Everyone is welcome. We especially want to create approachable spaces for young adults while making our activities inclusive across ages, backgrounds and languages.</p></details>
+        <details><summary>Is my information private?</summary><p>Respect and privacy are important to us. Before launch, HEY! should publish a clear privacy notice explaining what information is collected, why it is needed, who can access it and how long it is kept. Avoid sharing sensitive personal information through this preview.</p></details>
+      </div>
+    </section>
+
+    <section class="final-cta"><div class="container"><div class="kicker">A simple reminder</div><h2>You matter. Your feelings matter. And reaching out is a brave place to start.</h2><p>Let's build a community where asking “Are you okay?” is followed by the time, care and willingness to listen.</p><a class="btn" href="#support">Take your first step <span>→</span></a></div></section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-top"><div><a class="brand" href="#home" style="color:white"><span class="brand-mark">HEY!</span><span>HEY!<small style="color:rgba(255,255,255,.55)">Mental health & emotional support</small></span></a><p>A community-first initiative creating space for emotional wellbeing, connection and compassionate conversations.</p></div><div class="footer-links"><a href="#about">About</a><a href="#programs">Our work</a><a href="#support">Find support</a><a href="#get-involved">Get involved</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> HEY! Initiative. Made with care.</span><span>Community support · Awareness · Connection</span></div></div></footer>
+</div>
+<script>
+const menuToggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+menuToggle.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.textContent = open ? '×' : '☰';
+});
+mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  mobileNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}));
+const supportCopy = {
+  talk: ['A listening ear can be a good first step.', 'Consider reaching out to someone you trust and telling them what kind of support would feel useful — listening, company or practical help. You do not have to explain everything at once.'],
+  connect: ['Connection can begin with one small moment.', 'Look for a trusted friend, community group or local activity where you can simply spend time with others. You can start by attending without sharing anything personal.'],
+  learn: ['Curiosity is a meaningful first step.', 'Explore reliable mental wellbeing information and remember that everyone’s experience is different. HEY! community sessions can be a place to learn and talk together.'],
+  help: ['Professional support is worth reaching for.', 'A qualified counsellor, psychologist, doctor or local health facility can help you understand options. If you are unsure where to begin, a primary healthcare provider can be a starting point.'],
+  volunteer: ['Your care can make a difference.', 'You can help by listening respectfully, sharing trusted information, supporting community events or volunteering with an established support organisation. Training and clear boundaries matter.']
+};
+document.getElementById('supportButton').addEventListener('click', () => {
+  const item = supportCopy[document.getElementById('supportNeed').value];
+  const result = document.getElementById('supportResult');
+  result.innerHTML = '<strong>' + item[0] + '</strong>' + item[1];
+  result.classList.add('show');
+});
+document.getElementById('joinForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const name = document.getElementById('joinName').value.trim();
+  const email = document.getElementById('joinEmail').value.trim();
+  const interest = document.getElementById('joinInterest').value;
+  if (!name || !email) return;
+  document.getElementById('formMessage').textContent = 'Thanks, ' + name + ' — your interest in “' + interest + '” is captured in this preview only. Connect a secure form before accepting real registrations.';
+  event.target.reset();
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
