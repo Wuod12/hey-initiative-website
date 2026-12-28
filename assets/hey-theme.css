@@ -63,3 +63,24 @@ h3{font-size:1.3rem!important;font-weight:600!important}
  h2{font-size:1.65rem!important}
  h3{font-size:1.2rem!important}
 }
+
+
+/* Homepage and shared content contrast guard: force the intended light palette
+   even when a visitor's operating system prefers dark mode. */
+:root{
+ color-scheme:light!important;
+ --surface:#ffffff!important;
+ --surface-soft:#eef2ec!important;
+ --text-muted:#65736d!important;
+ --border:#dde4dc!important;
+ --site-background:#f8f6f0;
+ --site-on-background:#1f2e2b;
+}
+body,#app,main{background:#f8f6f0!important;color:#1f2e2b!important}
+.hero-copy,.micro-note,.section-head p,.card p,.story-copy p,
+.involved-item p,.join-card p,.safety-note{color:#65736d!important}
+h1,h2,h3,.card h3,.story-copy h2{color:#20342e}
+.accent{color:#24564d!important}
+.support-section{background:#24564d!important;color:#fff!important}
+.support-section h1,.support-section h2,.support-section h3,
+.support-section p{color:#fff}
