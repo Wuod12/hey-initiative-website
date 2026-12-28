@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#173b35">
+<title>Volunteer Portal | HEY! Initiative</title>
+<style>
+:root{--forest:#173b35;--green:#24564d;--gold:#e5b85f;--cream:#f7f5ef;--ink:#20342e;--muted:#66766e;--line:#dfe5dc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--forest);color:white;padding:18px 24px}.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:18px}.brand small{display:block;font-size:10px;letter-spacing:.14em;color:#d6e1da}
+main{max-width:1200px;margin:34px auto;padding:0 20px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px #173b350d}
+.login{max-width:440px;margin:9vh auto}.eyebrow{color:#8c682e;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:38px;margin:8px 0}h2{font-size:25px;margin:0 0 14px}
+label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #cbd6cd;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}button{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:800;cursor:pointer}button.secondary{background:#edf1eb;color:var(--ink)}button.warn{background:#7a5423}button:disabled{opacity:.55;cursor:wait}.muted{color:var(--muted)}.hidden{display:none!important}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat strong{font-size:28px;display:block}.toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin:16px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.link{color:var(--green);font-weight:800;cursor:pointer;text-decoration:underline}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#edf1eb;font-size:11px;font-weight:800}.detail{margin-top:18px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{padding:12px;background:#f7f8f4;border-radius:10px}.field b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}.notice{padding:12px 14px;border-radius:10px;background:#f6ecd9;color:#654b22;margin:12px 0}.error{color:#a22}.success{color:#246348}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.foot{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.toolbar,.detailgrid{grid-template-columns:1fr}main{margin:20px auto}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">HEY! Initiative <small>PRIVATE VOLUNTEER COORDINATOR PORTAL</small></div><button id="signout" class="secondary hidden">Sign out</button></div></header>
+<main>
+<section id="login" class="card login">
+<div class="eyebrow">Coordinator access</div><h1>Welcome back.</h1><p class="muted">Sign in with an authorised HEY! coordinator account.</p>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
+<button id="signin" style="width:100%;margin-top:18px">Sign in securely</button><p id="loginmsg" class="muted" role="status"></p>
+<p class="foot">Access is restricted to coordinator accounts approved by the HEY! administrator.</p>
+</section>
+<section id="app" class="hidden">
+<div class="row" style="justify-content:space-between"><div><div class="eyebrow">Volunteer operations</div><h1>Applications</h1><p class="muted">Review applications, record decisions and track onboarding.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+<div class="stats">
+<div class="card stat"><span class="muted">Total applications</span><strong id="total">0</strong></div>
+<div class="card stat"><span class="muted">Pending review</span><strong id="pending">0</strong></div>
+<div class="card stat"><span class="muted">Approved</span><strong id="approved">0</strong></div>
+<div class="card stat"><span class="muted">On hold</span><strong id="hold">0</strong></div>
+</div>
+<div class="card"><h2>Applicant register</h2><div class="toolbar"><input id="search" placeholder="Search name, email or town"><select id="filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Applicant</th><th>Location</th><th>Preferred roles</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6">Loading applications…</td></tr></tbody></table></div>
+</div>
+<section id="detail" class="card detail hidden"><div class="row" style="justify-content:space-between"><h2 id="detailname">Applicant</h2><button id="close" class="secondary">Close</button></div><div id="detailfields" class="detailgrid"></div>
+<label for="status">Application decision</label><select id="status"><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select>
+<label for="onboarding">Onboarding progress</label><select id="onboarding"><option>Not started</option><option>Contacted</option><option>Conversation scheduled</option><option>Orientation pending</option><option>Orientation complete</option><option>Active</option><option>Paused</option><option>Completed</option></select>
+<label for="notes">Coordinator notes (internal)</label><textarea id="notes" rows="4" placeholder="Record relevant, non-sensitive review notes…"></textarea>
+<div class="actions"><button id="save">Save changes</button><button id="historybtn" class="secondary">View decision history</button></div><div id="detailmsg" role="status"></div><div id="history" class="foot"></div>
+</section>
+<p class="foot">Applicant information is confidential. Only record information needed for volunteer screening and coordination. Do not record medical histories or other sensitive personal details. HEY! Initiative is a developing community initiative, not a clinical or emergency service.</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Replace these two public project values during setup. The anon/publishable key is designed for browser use; NEVER put a service-role key here. */
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const configured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
+const $ = (id)=>document.getElementById(id);
+let client=null, current=null, records=[];
+if(configured && window.supabase) client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+else $("loginmsg").textContent="Setup required: add the Supabase project URL and publishable/anon key to this page before signing in.";
+$("signin").addEventListener("click",async()=>{
+ if(!client)return; $("loginmsg").textContent="Signing in…";
+ const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){$("loginmsg").textContent=error.message;return;} await showApp(data.user);
+});
+async function showApp(user){
+ const {data:profile,error}=await client.from("coordinator_profiles").select("full_name,role").eq("user_id",user.id).maybeSingle();
+ if(error||!profile){await client.auth.signOut();$("loginmsg").textContent="This account is not authorised as a HEY! coordinator.";return;}
+ $("login").classList.add("hidden");$("app").classList.remove("hidden");$("signout").classList.remove("hidden");await load();
+}
+async function load(){
+ $("rows").innerHTML='<tr><td colspan="6">Loading…</td></tr>';
+ const {data,error}=await client.from("volunteer_applications").select("*").order("created_at",{ascending:false});
+ if(error){$("rows").innerHTML='<tr><td colspan="6">Could not load applications. Check coordinator access and RLS policies.</td></tr>';return;}
+ records=data||[];$("total").textContent=records.length;$("pending").textContent=records.filter(x=>x.status==="Pending").length;$("approved").textContent=records.filter(x=>x.status==="Approved").length;$("hold").textContent=records.filter(x=>x.status==="On Hold").length;render();
+}
+function render(){
+ const q=$("search").value.toLowerCase(),f=$("filter").value;
+ const list=records.filter(x=>(!f||x.status===f)&&[x.full_name,x.email,x.county_town].join(" ").toLowerCase().includes(q));
+ $("rows").innerHTML=list.length?list.map(x=>'<tr><td><b>'+esc(x.full_name)+'</b><br><span class="muted">'+esc(x.email)+'</span></td><td>'+esc(x.county_town||"—")+'</td><td>'+esc((x.preferred_roles||[]).join(", ")||"—")+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><span class="pill">'+esc(x.status)+'</span></td><td><span class="link" data-id="'+x.id+'">Review</span></td></tr>').join(""):'<tr><td colspan="6">No matching applications.</td></tr>';
+ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",()=>openDetail(el.dataset.id)));
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openDetail(id){
+ current=records.find(x=>x.id===id);if(!current)return;
+ $("detail").classList.remove("hidden");$("detailname").textContent=current.full_name;
+ const fields=[["Email",current.email],["Phone",current.phone],["Location",current.county_town],["Roles",(current.preferred_roles||[]).join(", ")],["Availability",current.availability],["Skills",current.skills],["Motivation",current.motivation],["Received",new Date(current.created_at).toLocaleString()]];
+ $("detailfields").innerHTML=fields.map(([k,v])=>'<div class="field"><b>'+esc(k)+'</b>'+esc(v||"—")+'</div>').join("");
+ $("status").value=current.status;$("onboarding").value=current.onboarding_status;$("notes").value=current.review_notes||"";$("detailmsg").textContent="";$("history").textContent="";$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("save").addEventListener("click",async()=>{
+ if(!current)return;const old=current.status;const next=$("status").value;
+ const patch={status:next,onboarding_status:$("onboarding").value,review_notes:$("notes").value,reviewer_id:(await client.auth.getUser()).data.user.id,updated_at:new Date().toISOString()};
+ const {error}=await client.from("volunteer_applications").update(patch).eq("id",current.id);
+ if(error){$("detailmsg").className="error";$("detailmsg").textContent=error.message;return;}
+ if(old!==next){const user=(await client.auth.getUser()).data.user;const {error:he}=await client.from("application_status_history").insert({application_id:current.id,changed_by:user.id,old_status:old,new_status:next,notes:patch.review_notes||null});if(he){$("detailmsg").className="error";$("detailmsg").textContent="Application updated, but history could not be saved: "+he.message;await load();return;}}
+ $("detailmsg").className="success";$("detailmsg").textContent="Changes saved.";await load();openDetail(current.id);
+});
+$("historybtn").addEventListener("click",async()=>{if(!current)return;const {data,error}=await client.from("application_status_history").select("old_status,new_status,notes,created_at").eq("application_id",current.id).order("created_at",{ascending:false});$("history").textContent=error?error.message:(data.length?data.map(x=>new Date(x.created_at).toLocaleString()+" — "+(x.old_status||"New")+" → "+x.new_status+(x.notes?" | "+x.notes:"")).join("\n"):"No recorded status changes yet.");$("history").style.whiteSpace="pre-line";});
+$("search").addEventListener("input",render);$("filter").addEventListener("change",render);$("refresh").addEventListener("click",load);$("close").addEventListener("click",()=>$("detail").classList.add("hidden"));
+$("signout").addEventListener("click",async()=>{await client.auth.signOut();location.reload();});
+(async()=>{if(client){const {data}=await client.auth.getSession();if(data.session)await showApp(data.session.user);}})();
+</script>
+</body></html>
