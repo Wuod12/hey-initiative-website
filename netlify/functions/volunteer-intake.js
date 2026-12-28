@@ -12,14 +12,14 @@ exports.handler = async (event) => {
   try {
     const body = JSON.parse(event.body || "{}");
     if (body.website) return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) }; // honeypot
-    const required = ["full_name", "email", "motivation"];
+    const required = ["full_name", "email", "county_town", "availability"];
     if (required.some((key) => typeof body[key] !== "string" || !body[key].trim())) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please complete the required fields." }) };
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please enter a valid email address." }) };
     }
-    if (body.confirmed_18_plus !== true || body.privacy_consent !== true || body.safeguarding_acknowledged !== true) {
+    if (!Array.isArray(body.preferred_roles) || body.preferred_roles.length < 1) {\n      return { statusCode: 400, headers, body: JSON.stringify({ error: "Please select at least one volunteer role." }) };\n    }\n    if (body.confirmed_18_plus !== true || body.privacy_consent !== true || body.safeguarding_acknowledged !== true) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please confirm the required eligibility and acknowledgements." }) };
     }
     const url = process.env.SUPABASE_URL;
@@ -36,7 +36,7 @@ exports.handler = async (event) => {
       preferred_roles: roles,
       availability: clean(body.availability, 500) || null,
       skills: clean(body.skills, 2000) || null,
-      motivation: clean(body.motivation, 4000),
+      motivation: clean(body.motivation, 4000) || null,
       confirmed_18_plus: true,
       privacy_consent: true,
       safeguarding_acknowledged: true,
