@@ -29,14 +29,14 @@
   --site-spacing-scale: 1;
   --site-radius-scale: 1;
   --site-decoration-opacity: 1;
-  --surface: light-dark(#FFFFFF, #1D2926);
-  --surface-soft: light-dark(#EEF2EC, #253630);
-  --text-muted: light-dark(#65736D, #B2C0B9);
-  --border: light-dark(#DDE4DC, #40524B);
+  --surface: #FFFFFF;
+  --surface-soft: #EEF2EC;
+  --text-muted: #65736D;
+  --border: #DDE4DC;
   --shadow: 0 18px 54px rgba(24, 48, 41, .12);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; color-scheme: light dark; }
+html { scroll-behavior: smooth; color-scheme: light; }
 body { margin: 0; background: var(--site-background); color: var(--site-on-background); font-family: var(--site-font-body); }
 button, input, textarea, select { font: inherit; }
 a { color: inherit; }
@@ -783,6 +783,20 @@ footer a{color:var(--hey-gold)!important}
 input:not([type=checkbox]),select,textarea{border-radius:11px!important;border-color:#cbd6cd!important}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d99e37!important;outline-offset:3px}
 @media(max-width:760px){header .links,header .nav-links{gap:12px!important}header .nav{gap:12px!important}}
+</style>
+<style id="hey-restore-readable-radiating-theme">
+:root{color-scheme:light}
+@media(min-width:851px){
+ .nav{flex-wrap:wrap;gap:12px 20px}
+ .nav-links{flex:1 1 560px;justify-content:flex-end;flex-wrap:wrap;gap:10px 16px;font-size:.84rem;min-width:0}
+ .brand{flex:0 0 auto}
+ .nav-cta{flex:0 0 auto}
+}
+.support-box label,.support-box label span{color:var(--site-on-background)!important}
+.support-box .support-result,.support-box .support-result strong{color:var(--site-on-background)!important}
+.support-box input,.support-box textarea,.support-box select{color:#fff!important;-webkit-text-fill-color:#fff;background:#1D2926!important}
+.support-box input::placeholder,.support-box textarea::placeholder{color:#C5D0CC!important}
+@media(max-width:850px){.nav{gap:10px}.nav-links{display:none}.menu-toggle{display:block}}
 </style>
 </head>
 <body>
