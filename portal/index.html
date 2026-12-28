@@ -47,13 +47,13 @@ label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,selec
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* Replace these two public project values during setup. The anon/publishable key is designed for browser use; NEVER put a service-role key here. */
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_URL = "https://setkyzyvmgqpzbldghkx.supabase.co";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
 const configured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
 const $ = (id)=>document.getElementById(id);
 let client=null, current=null, records=[];
 if(configured && window.supabase) client=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-else $("loginmsg").textContent="Setup required: add the Supabase project URL and publishable/anon key to this page before signing in.";
+else $("loginmsg").textContent="One setup step remains: add the Supabase publishable key to this page before signing in.";
 $("signin").addEventListener("click",async()=>{
  if(!client)return; $("loginmsg").textContent="Signing in…";
  const {data,error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
