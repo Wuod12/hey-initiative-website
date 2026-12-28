@@ -1,4 +1,4 @@
-/* HEY! shared visual system — warm cream, forest green and gold */
+/* HEY! shared visual system — consistent across every public page */
 :root{
   color-scheme:light;
   --hey-forest:#173b35;--hey-green:#24564d;--hey-gold:#e5b85f;
@@ -7,15 +7,34 @@
 }
 html{color-scheme:light!important}
 body{background:var(--hey-cream)!important;color:var(--hey-ink)!important}
-h1,h2,h3{color:inherit}
-header{background:var(--hey-forest)!important;color:#fff!important}
-header .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#app>header.container{
+  display:block!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0 max(22px,calc((100vw - 1160px)/2))!important;
+  background:var(--hey-forest)!important;color:#fff!important;
+}
+#app>header.container .nav{
+  width:100%;max-width:1160px;margin:0 auto;min-height:88px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:10px 0!important;background:transparent!important;
+}
+#app>header.container .brand{color:#fff!important}
+#app>header.container .brand small{color:#f1f3ee!important}
+#app>header.container .nav-links{display:flex;align-items:center;justify-content:flex-end;
+  flex:1 1 560px;flex-wrap:wrap;gap:10px clamp(10px,1.25vw,18px);
+  color:#fff!important;font-size:14px!important;min-width:0}
+#app>header.container .nav-links a{color:#fff!important;font-size:14px!important;
+  font-weight:650!important;line-height:1.4;text-decoration:none}
+#app>header.container .nav-links a:hover{color:var(--hey-gold)!important}
+#app>header.container .nav-cta{background:var(--hey-gold)!important;color:#24332d!important;
+  font-size:14px!important;font-weight:750!important;white-space:nowrap}
+#app>header.container .menu-toggle{color:#fff!important;border-color:#78918a;background:#24564d}
+header{color:#fff}
 header .brand{color:#fff!important}
-header .brand small{color:#d6e1da!important}
-header .nav-links,header .links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,1.15vw,18px);flex:1 1 560px;flex-wrap:wrap;min-width:0}
-header .nav-links a,header .links a{color:#f1f3ee!important;text-decoration:none;font-size:clamp(12px,.82vw,14px);font-weight:700;line-height:1.45}
-header .nav-links a:hover,header .links a:hover{color:var(--hey-gold)!important}
-header .nav-cta,header .donate,.btn,.button{background:var(--hey-gold)!important;color:#24332d!important;border:0}
+header .brand small{color:#e4ebe6!important}
+header .links{display:flex;align-items:center;justify-content:flex-end;gap:10px clamp(10px,1.2vw,18px);flex-wrap:wrap;min-width:0}
+header .links a{color:#fff!important;text-decoration:none;font-size:14px!important;font-weight:650!important;line-height:1.4}
+header .links a:hover{color:var(--hey-gold)!important}
+header .donate,header .nav-cta,.btn,.button{background:var(--hey-gold)!important;color:#24332d!important;border:0}
 footer{background:var(--hey-forest)!important;color:#e3eae5!important}
 footer a{color:var(--hey-gold)!important}
 .card,.role,.form-card,.contact-card,.support-card,.story-card,.event-card,.gallery-card{
@@ -24,11 +43,23 @@ footer a{color:var(--hey-gold)!important}
 .card p,.role p,.form-card p,.muted,.intro p,.section-head p{color:var(--hey-muted)}
 input:not([type=checkbox]),select,textarea{background:#fff!important;color:var(--hey-ink)!important;border:1px solid #cbd6cd!important}
 input::placeholder,textarea::placeholder{color:#78867f!important}
+
+/* Standard heading hierarchy for all pages */
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif!important;letter-spacing:-.035em!important;line-height:1.12!important;font-weight:600!important}
+h1,.hero h1{font-size:clamp(2.35rem,4.5vw,3.5rem)!important;margin-top:14px}
+h2{font-size:clamp(1.75rem,3vw,2.25rem)!important;margin-top:12px}
+h3{font-size:1.3rem!important;font-weight:600!important}
+.card h2,.card h3,.panel h2,.panel h3{font-size:1.3rem!important}
+.kicker,.eyebrow{font-weight:750!important}
 @media(max-width:850px){
- header .nav{align-items:flex-start}
- header .nav-links,header .links{justify-content:flex-start;flex-basis:100%;gap:10px 14px}
+ #app>header.container{padding:0 20px!important}
+ #app>header.container .nav{align-items:flex-start;flex-wrap:wrap}
+ #app>header.container .nav-links{justify-content:flex-start;flex-basis:100%;gap:10px 14px}
+ header .nav{align-items:flex-start;flex-direction:column}
+ header .links{justify-content:flex-start;flex-basis:100%;gap:10px 14px}
 }
 @media(max-width:600px){
- header .nav{padding:14px 0}
- header .nav-links,header .links{gap:9px 12px}
+ h1,.hero h1{font-size:clamp(2.1rem,9vw,2.8rem)!important}
+ h2{font-size:1.65rem!important}
+ h3{font-size:1.2rem!important}
 }
