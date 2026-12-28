@@ -19,27 +19,6 @@ form label{display:block;font-size:13px;font-weight:800;margin:16px 0 7px}input:
 @media(max-width:600px){.wrap{width:min(100% - 30px,1160px)}.nav{align-items:flex-start;padding:14px 0;flex-direction:column}.links{gap:12px}.hero{padding:56px 0}.hero p{font-size:16px}.role-grid{grid-template-columns:1fr}.form-card,.form-aside,.process{padding:23px}.check-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.btn.outline{margin-left:0}}
 :focus-visible{outline:3px solid #d99e37;outline-offset:3px}
 </style>
-<style id="hey-layout-contrast-fixes">
-/* Keep the Radiating Hope-inspired palette while preventing clipped navigation. */
-@media (min-width: 851px){
-  header .nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
-  header .links{flex:1 1 700px;display:flex;justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible;max-width:none;gap:10px 18px;padding:4px 0}
-  header .links a{flex:0 0 auto}
-  header .links .donate{flex:0 0 auto}
-}
-@media (max-width:850px){
-  header .nav{align-items:flex-start;flex-direction:column;gap:10px}
-  header .links{width:100%;display:flex;flex-wrap:wrap;white-space:normal;overflow:visible;max-width:100%;gap:10px 15px;padding:4px 0}
-}
-header .links a{line-height:1.4}
-.card p,.form-panel p,.event-empty p{color:#65736D}
-input:not([type=checkbox]),select,textarea{color:#1F2E2B;background:#fff}
-</style>
-<style id="hey-nav-layout-repair">
-@media(min-width:851px){header .nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}header .links{flex:1 1 700px;display:flex;justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible;max-width:none;gap:10px 18px;padding:4px 0}header .links a{flex:0 0 auto}}
-@media(max-width:850px){header .nav{align-items:flex-start;flex-direction:column;gap:10px}header .links{width:100%;display:flex;flex-wrap:wrap;white-space:normal;overflow:visible;max-width:100%;gap:10px 15px;padding:4px 0}}
-header .links a{line-height:1.4}
-</style>
 </head>
 <body>
 <div class="topline">A community built on compassion, dignity and connection.</div>
@@ -65,15 +44,15 @@ header .links a{line-height:1.4}
 <aside class="form-aside"><span class="kicker">Before you apply</span><h2>Good intentions need good boundaries.</h2><p>Volunteers are expected to:</p><ul><li>Treat every person with dignity and respect.</li><li>Protect privacy and keep information confidential.</li><li>Avoid diagnosing, counselling or promising outcomes.</li><li>Follow safeguarding guidance and report concerns to the coordinator.</li><li>Use HEY! name and materials only with permission.</li></ul><p>At this stage, volunteer opportunities are intended for adults aged 18 and over. We may ask for further role-specific checks or references if appropriate, before confirming a placement.</p><p>Questions? <a href="mailto:heyinitiativeke@gmail.com">heyinitiativeke@gmail.com</a></p></aside>
 <div class="form-card"><span class="kicker">Volunteer application</span><h2>Tell us a little about yourself.</h2><p class="muted">Complete the form below. Please do not include medical histories, identity document numbers, passwords or sensitive personal information.</p>
 <div class="notice"><strong>Please note:</strong> HEY! Initiative is a developing, unregistered community initiative. We are not a counselling provider, clinical service or emergency response team. Submitting this form is an expression of interest, not an offer of a volunteer position.</div>
-<form name="volunteer-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
-<input type="hidden" name="form-name" value="volunteer-application"><input type="hidden" name="subject" value="New HEY! Initiative volunteer application">
+<form name="volunteer-application" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="thank-you.html">
+<input type="hidden" name="form-name" value="volunteer-application">
 <p hidden><label>Do not fill this out: <input name="bot-field"></label></p>
 <label for="full-name">Full name</label><input id="full-name" name="full_name" autocomplete="name" maxlength="100" required>
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required>
 <label for="phone">Phone / WhatsApp number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+254..." maxlength="30">
 <label for="county">County or town</label><input id="county" name="county_or_town" maxlength="100" placeholder="e.g. Nairobi" required>
 <fieldset><legend>Which volunteer role(s) interest you? Select all that apply.</legend><div class="check-grid">
-<label class="check"><input type="checkbox" name="roles[]" value="Community outreach" required>Community outreach</label>
+<label class="check"><input type="checkbox" name="roles[]" value="Community outreach">Community outreach</label>
 <label class="check"><input type="checkbox" name="roles[]" value="Communications and social media">Communications & social media</label>
 <label class="check"><input type="checkbox" name="roles[]" value="Creative and media">Creative & media</label>
 <label class="check"><input type="checkbox" name="roles[]" value="Events and logistics">Events & logistics</label>
