@@ -1004,9 +1004,9 @@ details p {
           <input type="hidden" name="form-name" value="support-check-in">
           <input type="hidden" name="support_category" id="supportCategory" value="">
           <input type="hidden" name="conversation_path" id="conversationPath" value="">
-          <label for="supportCategorySelect">What would feel most helpful right now?</label>
+          <label for="supportCategorySelect">I would like...</label>
           <select id="supportCategorySelect" name="support_category_choice" required>
-            <option value="" selected disabled>Choose what feels closest…</option>
+            <option value="" selected disabled>Choose an option…</option>
             <option value="Someone to listen">I just need someone to listen</option>
             <option value="Feeling overwhelmed">I'm feeling overwhelmed</option>
             <option value="Worried about someone">I'm worried about someone else</option>
@@ -1015,8 +1015,8 @@ details p {
             <option value="Not sure">I'm not quite sure yet</option>
           </select>
           <div id="heyChatFollowup" hidden><p class="hey-chat-prompt" id="heyChatPrompt"></p><div class="hey-chat-choices" id="heyChatChoices"></div></div>
-          <div id="heyChatCompose" hidden>
-            <label for="supportContext">Anything you'd like us to understand? <span>(optional)</span></label>
+          <div id="heyChatCompose">
+            <label for="supportContext">Anything you'd like us to keep in mind? <span>(optional)</span></label>
             <textarea id="supportContext" name="message" rows="3" maxlength="1500" placeholder="Share a little, or leave this blank. Please don't include private medical details or identifying information about someone else."></textarea>
             <label for="supportReplyMethod">Would you like someone from HEY! to get back to you?</label>
             <select id="supportReplyMethod" name="reply_preference"><option value="No reply needed">No, I'm just sharing</option><option value="Email">Yes, by email</option><option value="WhatsApp">Yes, by WhatsApp</option></select>
