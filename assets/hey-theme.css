@@ -125,3 +125,81 @@ header .brand img {
 #app > header .brand small {
   color: #fff !important;
 }
+
+
+/* SITE-WIDE VISIBILITY RESET — overrides legacy white-on-white rules.
+   Light surfaces always use dark text; dark sections retain white text. */
+:where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+       .event-empty,.empty,.panel,.faq details,.join-card,.form-shell .form-card) {
+  color: #20342e !important;
+}
+:where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+       .event-empty,.empty,.panel,.faq details,.join-card,.form-shell .form-card)
+  :where(h1,h2,h3,h4,h5,h6,strong,summary,legend,label,li,small,span:not(.accent),div:not(.symbol):not(.icon)) {
+  color: #20342e !important;
+}
+:where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+       .event-empty,.empty,.panel,.faq details,.join-card,.form-shell .form-card)
+  :where(p,.muted,.note,.hint) {
+  color: #5f7068 !important;
+}
+:where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+       .event-empty,.empty,.panel,.faq details,.join-card,.form-shell .form-card)
+  :where(a:not(.btn):not(.card-link)) {
+  color: #24564d !important;
+}
+
+/* Home FAQ rows are pale cards: questions, answers and symbols must be legible. */
+.faq details { background: #fff !important; color: #20342e !important; }
+.faq details summary,
+.faq details summary *,
+.faq details p { color: #20342e !important; }
+.faq details p { color: #5f7068 !important; }
+.faq details summary::after { color: #a87932 !important; }
+
+/* Event empty-state panel and white content cards. */
+.event-empty, .event-empty * { color: #20342e !important; }
+.event-empty p { color: #5f7068 !important; }
+.event-empty .kicker { color: #946b32 !important; }
+
+/* White form panels: labels, consent text, legends and help text. */
+.form-card, .form-panel, .form-card *,
+.form-panel * { -webkit-text-fill-color: currentColor; }
+.form-card label, .form-card legend, .form-card fieldset,
+.form-panel label, .form-panel legend,
+form label:not(.form-aside label), form legend {
+  color: #20342e !important;
+}
+.form-card .consent, .form-panel .consent,
+.form-card .consent span, .form-panel .consent span {
+  color: #40534b !important;
+}
+.form-card .small, .form-panel .small,
+.form-card .muted, .form-panel .muted {
+  color: #5f7068 !important;
+}
+
+/* Dark green contact feature cards stay dark, with white copy. */
+.contact-section .contact-card {
+  background: #263b35 !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.18) !important;
+}
+.contact-section .contact-card h3,
+.contact-section .contact-card p,
+.contact-section .contact-card strong,
+.contact-section .contact-card span {
+  color: #fff !important;
+}
+.contact-section .contact-card p { color: #d5deda !important; }
+.contact-section .contact-card strong,
+.contact-section .contact-card .contact-icon { color: #e8b96c !important; }
+
+/* Preserve white text only inside genuinely dark green panels. */
+:where(.support-section,.support-box,.form-aside,.band,.urgent,.disclaimer)
+  :where(h1,h2,h3,h4,p,li,label,small,strong,span) {
+  color: #f5f7f5;
+}
+:where(.support-section,.support-box,.form-aside,.band,.urgent,.disclaimer) a:not(.btn) {
+  color: #e8b96c !important;
+}
