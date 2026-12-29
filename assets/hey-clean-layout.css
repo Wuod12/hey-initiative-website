@@ -398,3 +398,78 @@ body header .donate,
   body header .brand small,
   #app > header.container > .nav > .brand small {font-size:.48rem!important}
 }
+
+
+/* Final unified HEY! header for homepage and every main page */
+body header.hey-site-header,#app>header.container{
+ position:sticky!important;top:0!important;z-index:10000!important;width:100%!important;
+ margin:0!important;padding:0!important;background:#173f37!important;
+ box-shadow:0 8px 24px rgba(10,35,29,.12)!important
+}
+body header.hey-site-header>.wrap.nav,#app>header.container>.nav{
+ width:min(1240px,calc(100% - 48px))!important;max-width:1240px!important;
+ min-height:88px!important;margin:0 auto!important;padding:10px 0!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:clamp(12px,1.1vw,18px)!important
+}
+body header.hey-site-header .brand,#app>header.container .brand{
+ display:flex!important;align-items:center!important;flex:0 0 220px!important;
+ width:220px!important;max-width:220px!important;min-width:0!important;gap:10px!important;
+ overflow:visible!important;color:#fff!important;text-decoration:none!important
+}
+body header.hey-site-header .brand img,#app>header.container .brand img{
+ display:block!important;flex:0 0 auto!important;width:auto!important;height:52px!important;
+ max-width:74px!important;object-fit:contain!important
+}
+body header.hey-site-header .brand span,#app>header.container .brand span{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:130px!important;
+ font-size:1.02rem!important;line-height:1.05!important;font-weight:800!important;color:#fff!important
+}
+body header.hey-site-header .brand small,#app>header.container .brand small{
+ display:block!important;margin:5px 0 0!important;max-width:130px!important;color:#e0e9e3!important;
+ font-size:.54rem!important;font-weight:700!important;line-height:1.35!important;
+ letter-spacing:.075em!important;text-transform:uppercase!important;white-space:normal!important
+}
+body header.hey-site-header .links,#app>header.container .nav-links{
+ display:flex!important;flex:1 1 auto!important;align-items:center!important;
+ justify-content:space-between!important;flex-wrap:nowrap!important;min-width:0!important;
+ gap:clamp(7px,.78vw,12px)!important;margin:0!important;padding:0!important
+}
+body header.hey-site-header .links a,#app>header.container .nav-links a{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ color:#f3f6f3!important;font-size:clamp(.66rem,.75vw,.8rem)!important;
+ line-height:1.25!important;white-space:nowrap!important;text-decoration:none!important
+}
+body header.hey-site-header .links a.donate,#app>header.container .nav-cta{
+ flex:0 0 auto!important;margin:0!important;padding:11px 16px!important;border-radius:999px!important;
+ background:#e8bd79!important;color:#173b35!important;font-size:.76rem!important;
+ font-weight:800!important;white-space:nowrap!important
+}
+@media(max-width:1120px) and (min-width:851px){
+ body header.hey-site-header .brand,#app>header.container .brand{flex-basis:185px!important;width:185px!important;max-width:185px!important;gap:7px!important}
+ body header.hey-site-header .brand small,#app>header.container .brand small{font-size:.49rem!important}
+ body header.hey-site-header .links,#app>header.container .nav-links{gap:6px!important}
+ body header.hey-site-header .links a,#app>header.container .nav-links a{font-size:.64rem!important}
+}
+@media(max-width:850px){
+ body header.hey-site-header>.wrap.nav,#app>header.container>.nav{width:calc(100% - 32px)!important;min-height:72px!important;flex-wrap:wrap!important;gap:10px!important}
+ body header.hey-site-header .brand,#app>header.container .brand{flex:1 1 210px!important;width:auto!important;max-width:250px!important}
+ body header.hey-site-header .links,#app>header.container .nav-links{flex:1 0 100%!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:9px 14px!important}
+ body header.hey-site-header .links a,#app>header.container .nav-links a{font-size:.76rem!important}
+}
+@media(max-width:620px){
+ body header.hey-site-header .brand,#app>header.container .brand{flex-basis:195px!important}
+ body header.hey-site-header .brand img,#app>header.container .brand img{height:46px!important}
+ body header.hey-site-header .brand small,#app>header.container .brand small{font-size:.48rem!important}
+}
+/* Resources hero: visible kicker and polished pill buttons */
+.hey-resource-hero .kicker{display:inline-block!important;color:#e8bd79!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.hey-resource-hero .btn{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:46px!important;padding:12px 19px!important;margin:12px 8px 0 0!important;
+ border:1px solid #e8bd79!important;border-radius:999px!important;background:#e8bd79!important;
+ color:#173b35!important;font-weight:800!important;text-decoration:none!important;
+ box-shadow:0 8px 20px rgba(0,0,0,.12)!important
+}
+.hey-resource-hero .btn.secondary{background:transparent!important;color:#fff!important;border-color:#b6cec3!important}
+.hey-resource-hero .btn:hover{transform:translateY(-2px)!important}
