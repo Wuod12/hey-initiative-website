@@ -972,8 +972,6 @@ details p {
             </select>
             <label for="supportContext">Anything you'd like us to keep in mind? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
             <textarea id="supportContext" name="message" maxlength="1500" placeholder="You can keep this brief. Please don't include names, medical details or anything private."></textarea>
-            <button class="btn" id="supportButton" type="button">Show me a next step <span>→</span></button>
-            <div class="support-result" id="supportResult" role="status" aria-live="polite"></div>
             <label class="support-consent" for="supportConsent"><input id="supportConsent" type="checkbox" name="permission_to_review" value="yes" required><span>I understand this message will be received and reviewed by the HEY! team. I will not include private medical details or information that could identify someone else.</span></label>
             <button class="btn support-submit" type="submit">Send this to HEY! <span aria-hidden="true">→</span></button>
             <p class="support-form-note">Your message is for the HEY! team to review. This is not a counselling or emergency service, and we cannot guarantee an individual reply.</p>
@@ -1170,20 +1168,7 @@ mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', (
   menuToggle.setAttribute('aria-expanded', 'false');
   menuToggle.textContent = '☰';
 }));
-const supportCopy = {
-  talk: ['A listening ear can be a good first step.', 'Consider reaching out to someone you trust and telling them what kind of support would feel useful listening, company or practical help. You do not have to explain everything at once.'],
-  connect: ['Connection can begin with one small moment.', 'Look for a trusted friend, community group or local activity where you can simply spend time with others. You can start by attending without sharing anything personal.'],
-  learn: ['Curiosity is a meaningful first step.', 'Explore reliable mental wellbeing information and remember that everyone’s experience is different. HEY! community sessions can be a place to learn and talk together.'],
-  help: ['Professional support is worth reaching for.', 'A qualified counsellor, psychologist, doctor or local health facility can help you understand options. If you are unsure where to begin, a primary healthcare provider can be a starting point.'],
-  volunteer: ['Your care can make a difference.', 'You can help by listening respectfully, sharing trusted information, supporting community events or volunteering with an established support organisation. Training and clear boundaries matter.']
-};
-document.getElementById('supportButton').addEventListener('click', () => {
-  const item = supportCopy[document.getElementById('supportNeed').value];
-  const result = document.getElementById('supportResult');
-  result.innerHTML = '<strong>' + item[0] + '</strong>' + item[1];
-  result.classList.add('show');
-});
-document.getElementById('year').textContent = new Date().getFullYear();
+
 </script>
 <button id="backToTop" title="Back to top" aria-label="Back to top">
   ↑
