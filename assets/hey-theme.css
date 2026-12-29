@@ -774,3 +774,22 @@ body :where(button,.btn,a.btn):active { transform:translateY(1px) scale(.985); }
   #app > header.container .brand img { height:58px !important; max-width:76px !important; }
   #app > header.container .brand small { font-size:8px !important; letter-spacing:.08em !important; }
 }
+
+
+/* STICKY SITE HEADER — keep the main navigation visible while scrolling. */
+#app > header.container,
+#app > header {
+  position:sticky !important;
+  top:0 !important;
+  z-index:1000 !important;
+  width:100% !important;
+  isolation:isolate !important;
+  box-shadow:0 8px 24px rgba(10,35,29,.12) !important;
+}
+#app > header.container .nav {
+  position:relative !important;
+}
+html { scroll-padding-top:100px; }
+@media(max-width:700px) {
+  html { scroll-padding-top:78px; }
+}
