@@ -203,3 +203,75 @@ form label:not(.form-aside label), form legend {
 :where(.support-section,.support-box,.form-aside,.band,.urgent,.disclaimer) a:not(.btn) {
   color: #e8b96c !important;
 }
+
+
+/* FINAL LEGIBILITY SYSTEM v5
+   Default all page copy to a dark ink colour. Explicitly restore light copy
+   only inside dark forest-green sections. This overrides legacy inline styles. */
+html, body, body #app, body main { color:#20342e !important; }
+body :where(p,li,label,legend,summary,h1,h2,h3,h4,h5,h6,strong,b,small,
+             blockquote,figcaption,dt,dd,span,div) {
+  color:#20342e;
+}
+body :where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+             .story-card,.event-card,.gallery-card,.panel,.empty,.event-empty,
+             .faq details,.join-card,.notice,.form-shell,.form-aside) {
+  color:#20342e !important;
+}
+body :where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+             .story-card,.event-card,.gallery-card,.panel,.empty,.event-empty,
+             .faq details,.join-card,.notice,.form-shell)
+  :where(p,li,label,legend,summary,h1,h2,h3,h4,h5,h6,strong,small,span,div,a) {
+  color:#20342e !important;
+}
+body :where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+             .story-card,.event-card,.gallery-card,.panel,.empty,.event-empty,
+             .faq details,.join-card,.notice,.form-shell) :where(p,li,small,.muted,.hint) {
+  color:#596b63 !important;
+}
+body :where(.card,.role,.form-card,.form-panel,.contact-card,.support-card,
+             .story-card,.event-card,.gallery-card,.panel,.empty,.event-empty,
+             .faq details,.join-card,.notice,.form-shell) a:not(.btn) {
+  color:#24564d !important;
+}
+body :where(input,select,textarea) { color:#20342e !important; background:#fff !important; }
+body :where(input,select,textarea)::placeholder { color:#687970 !important; opacity:1 !important; }
+body :where(.btn,.button,.nav-cta,.donate) { color:#20342e !important; }
+body :where(header,footer,.hero,.final-cta,.support-section,.support-box,
+             .form-aside,.band,.urgent,.disclaimer) {
+  background-color:#173b35;
+  color:#f7f5ef !important;
+}
+body :where(header,footer,.hero,.final-cta,.support-section,.support-box,
+             .form-aside,.band,.urgent,.disclaimer)
+  :where(p,li,label,legend,summary,h1,h2,h3,h4,h5,h6,strong,small,span,div,a) {
+  color:#f2f5f2 !important;
+}
+body :where(header,footer,.hero,.final-cta,.support-section,.support-box,
+             .form-aside,.band,.urgent,.disclaimer) a:not(.btn):not(.donate) {
+  color:#e8b96c !important;
+}
+body :where(header,footer) .btn,
+body :where(.hero,.final-cta,.support-section,.support-box,.form-aside,.band,.urgent,.disclaimer) .btn {
+  background:#e8b96c !important; color:#20342e !important;
+}
+body .contact-section { background:#173b35 !important; }
+body .contact-section .contact-card {
+  background:#fff !important; color:#20342e !important;
+  border:1px solid #dfe5dc !important;
+}
+body .contact-section .contact-card :where(h3,p,span,strong) {
+  color:#20342e !important;
+}
+body .contact-section .contact-card p { color:#596b63 !important; }
+body .contact-section .contact-card strong,
+body .contact-section .contact-card .contact-icon { color:#a87932 !important; }
+body .faq details { background:#fff !important; }
+body .faq details summary { color:#20342e !important; }
+body .faq details p { color:#596b63 !important; }
+body .form-card .consent span,
+body .form-panel .consent span,
+body label.consent span { color:#40534b !important; }
+body .form-card a, body .form-panel a, body label.consent a {
+  color:#24564d !important; text-decoration:underline;
+}
