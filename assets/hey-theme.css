@@ -649,3 +649,29 @@ body :where(button,.btn,a.btn):active { transform:translateY(1px) scale(.985); }
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
   html.hey-motion-ready .hey-reveal:not(.hey-in-view) { opacity:1 !important; transform:none !important; }
 }
+
+
+/* Compact horizontal social icon dock */
+.hey-shared-footer .footer-links .social-icons {
+  display:flex !important; flex-direction:row !important; align-items:center !important;
+  flex-wrap:wrap !important; gap:12px !important; margin-top:8px !important;
+}
+.hey-shared-footer .footer-links a.social-link {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  flex:0 0 52px !important; width:52px !important; min-width:52px !important;
+  height:52px !important; min-height:52px !important; padding:0 !important;
+  border:1px solid rgba(232,189,121,.32) !important; border-radius:17px !important;
+  background:rgba(255,255,255,.075) !important; color:transparent !important;
+  font-size:0 !important; line-height:0 !important; text-decoration:none !important;
+  box-shadow:0 5px 16px rgba(0,0,0,.10) !important;
+}
+.hey-shared-footer .footer-links a.social-link img {
+  display:block !important; width:29px !important; height:29px !important;
+  object-fit:contain !important; margin:0 !important;
+}
+.hey-shared-footer .footer-links a.social-link:hover,
+.hey-shared-footer .footer-links a.social-link:focus-visible {
+  transform:translateY(-4px) scale(1.06) !important;
+  background:rgba(232,189,121,.17) !important; border-color:#e8bd79 !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.2) !important; outline:2px solid transparent !important;
+}
