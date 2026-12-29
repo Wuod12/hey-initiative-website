@@ -889,3 +889,16 @@ footer.hey-shared-footer:before,.footer:before{
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+
+/* Slim gold reading progress — fixed, unobtrusive and responsive. */
+.hey-reading-progress{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:20000;
+  transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,#d8a84f,#f4d99b,#e8b96c);
+  box-shadow:0 1px 8px rgba(232,185,108,.35);
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce){
+  .hey-reading-progress{display:none}
+}
