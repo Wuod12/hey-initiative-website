@@ -627,3 +627,25 @@ footer.hey-shared-footer {
 .hey-shared-footer .hey-footer-note { margin:16px 0 0 !important; color:#aebfb5 !important; font-size:.78rem !important; text-align:center !important; }
 @media(max-width:900px){.hey-shared-footer .footer-top{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
 @media(max-width:560px){footer.hey-shared-footer{padding:48px 0 22px !important;margin-top:48px !important;}.hey-shared-footer .container{width:min(100% - 36px,1450px) !important;}.hey-shared-footer .footer-top{grid-template-columns:1fr !important;gap:34px !important;}.hey-shared-footer .footer-brand p{margin-top:18px !important;}.hey-shared-footer .footer-message{margin:38px 0 20px !important;padding:22px 4px !important;}.hey-shared-footer .footer-bottom{flex-direction:column !important;}}
+
+
+/* HEY! signature motion — elegant, quick, accessible */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: hey-page-out .24s ease both; }
+::view-transition-new(root) { animation: hey-page-in .48s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes hey-page-out { to { opacity:.72; filter:blur(2px); transform:scale(.992); } }
+@keyframes hey-page-in { from { opacity:0; filter:blur(5px); transform:translateY(10px) scale(.995); } to { opacity:1; filter:blur(0); transform:translateY(0) scale(1); } }
+html.hey-leaving body { opacity:.35; transform:translateY(-5px); transition:opacity .2s ease,transform .2s ease; }
+html.hey-motion-ready body { animation:hey-body-enter .55s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes hey-body-enter { from { opacity:.82; } to { opacity:1; } }
+.hey-reveal { opacity:1; transform:none; }
+html.hey-motion-ready .hey-reveal:not(.hey-in-view) { opacity:.01; transform:translateY(22px); }
+html.hey-motion-ready .hey-reveal.hey-in-view { opacity:1; transform:translateY(0); transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1); transition-delay:var(--hey-reveal-delay,0ms); }
+body :where(a,button,.btn,.social-link,.contact-card,.card) { transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .28s ease,transform .28s cubic-bezier(.2,.75,.25,1) !important; }
+body :where(.card,.contact-card,.program-card,.event-card) { will-change:transform; }
+body :where(.card,.contact-card,.program-card,.event-card):hover { transform:translateY(-5px); box-shadow:0 18px 42px rgba(23,59,53,.10); }
+body :where(button,.btn,a.btn):active { transform:translateY(1px) scale(.985); }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  html.hey-motion-ready .hey-reveal:not(.hey-in-view) { opacity:1 !important; transform:none !important; }
+}
