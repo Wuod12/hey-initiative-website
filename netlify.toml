@@ -2,10 +2,22 @@
   publish = "."
   functions = "netlify/functions"
 
+# New private admin URL
 [[redirects]]
-  from = "/volunteer-portal"
+  from = "/admin"
   to = "/portal/index.html"
   status = 200
+
+[[redirects]]
+  from = "/admin/"
+  to = "/portal/index.html"
+  status = 200
+
+# Keep the previous address working by forwarding it to /admin
+[[redirects]]
+  from = "/volunteer-portal"
+  to = "/admin"
+  status = 301
 
 [[headers]]
   for = "/portal/*"
