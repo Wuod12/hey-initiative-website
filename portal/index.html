@@ -10,8 +10,8 @@
 header{background:var(--forest);color:white;padding:18px 24px}.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:850;font-size:18px}.brand small{display:block;font-size:10px;letter-spacing:.14em;color:#d6e1da}
 main{max-width:1200px;margin:34px auto;padding:0 20px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px #173b350d}
 .login{max-width:440px;margin:9vh auto}.eyebrow{color:#8c682e;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:850}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:38px;margin:8px 0}h2{font-size:25px;margin:0 0 14px}
-label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #cbd6cd;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}button{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:800;cursor:pointer}button.secondary{background:#edf1eb;color:var(--ink)}button.warn{background:#7a5423}button:disabled{opacity:.55;cursor:wait}.muted{color:var(--muted)}.hidden{display:none!important}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat strong{font-size:28px;display:block}.toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin:16px 0}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.link{color:var(--green);font-weight:800;cursor:pointer;text-decoration:underline}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#edf1eb;font-size:11px;font-weight:800}.detail{margin-top:18px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{padding:12px;background:#f7f8f4;border-radius:10px}.field b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}.notice{padding:12px 14px;border-radius:10px;background:#f6ecd9;color:#654b22;margin:12px 0}.error{color:#a22}.success{color:#246348}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.foot{font-size:12px;color:var(--muted);margin-top:22px}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.toolbar,.detailgrid{grid-template-columns:1fr}main{margin:20px auto}.card{padding:18px}}
+label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #cbd6cd;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}button{border:0;border-radius:999px;background:var(--green);color:white;padding:11px 18px;font-weight:800;cursor:pointer}button.secondary{background:#edf1eb;color:var(--ink)}button.warn{background:#7a5423}button:disabled{opacity:.55;cursor:wait}.muted{color:var(--muted)}.hidden{display:none!important}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.stat strong{font-size:28px;display:block}.toolbar{display:grid;grid-template-columns:1fr 190px;gap:12px;margin:16px 0}.community-toolbar{grid-template-columns:minmax(180px,1fr) 170px 220px}.community-stats{margin-top:10px}.stat strong{font-variant-numeric:tabular-nums}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.07em}.link{color:var(--green);font-weight:800;cursor:pointer;text-decoration:underline}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#edf1eb;font-size:11px;font-weight:800}.detail{margin-top:18px}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{padding:12px;background:#f7f8f4;border-radius:10px}.field b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase}.notice{padding:12px 14px;border-radius:10px;background:#f6ecd9;color:#654b22;margin:12px 0}.error{color:#a22}.success{color:#246348}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.foot{font-size:12px;color:var(--muted);margin-top:22px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.toolbar,.community-toolbar,.detailgrid{grid-template-columns:1fr}main{margin:20px auto}.card{padding:18px}}
 </style>
 </head>
 <body>
@@ -32,12 +32,18 @@ label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,selec
 <div class="card stat"><span class="muted">Approved</span><strong id="approved">0</strong></div>
 <div class="card stat"><span class="muted">On hold</span><strong id="hold">0</strong></div>
 </div>
+<div class="stats community-stats">
+<div class="card stat"><span class="muted">Community messages</span><strong id="communityTotal">0</strong></div>
+<div class="card stat"><span class="muted">Community pending</span><strong id="communityPending">0</strong></div>
+<div class="card stat"><span class="muted">Community approved</span><strong id="communityApproved">0</strong></div>
+<div class="card stat"><span class="muted">Received today</span><strong id="communityToday">0</strong></div>
+</div>
 <div class="card"><h2>Applicant register</h2><div class="toolbar"><input id="search" placeholder="Search name, email or town"><select id="filter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Applicant</th><th>Location</th><th>Preferred roles</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="6">Loading applications…</td></tr></tbody></table></div>
 </div>
 <section class="card" style="margin-top:18px">
 <div class="row" style="justify-content:space-between"><div><h2>Community submissions</h2><p class="muted">Messages, stories and gallery photos awaiting coordinator review.</p></div><button id="communityRefresh" class="secondary">Refresh</button></div>
-<div class="toolbar"><input id="communitySearch" placeholder="Search name, email, category or message"><select id="communityFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select></div>
+<div class="toolbar community-toolbar"><input id="communitySearch" placeholder="Search name, email, category or message"><select id="communityFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select><select id="communityType"><option value="">All submission types</option><option value="connect">Connect requests</option><option value="community">Community ideas &amp; stories</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Type</th><th>From</th><th>Category</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="communityRows"><tr><td colspan="6">Loading submissions…</td></tr></tbody></table></div>
 <div id="communityDetail" class="detail hidden"><div class="row" style="justify-content:space-between"><h2 id="communityTitle">Submission</h2><button id="communityClose" class="secondary">Close</button></div><div id="communityFields" class="detailgrid"></div><div class="actions"><a id="communityReply" class="link" href="#" target="_blank" rel="noopener">Reply by email ↗</a></div>
 <label for="communityStatus">Review decision</label><select id="communityStatus"><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select>
@@ -82,11 +88,18 @@ async function load(){
 async function loadCommunity(){
  const {data,error}=await client.from("community_submissions").select("*").order("created_at",{ascending:false});
  if(error){$("communityRows").innerHTML='<tr><td colspan="6">Could not load community submissions. Apply the latest database migration and check coordinator RLS.</td></tr>';return;}
- communityRecords=data||[];renderCommunity();
+ communityRecords=data||[];updateCommunityStats();renderCommunity();
+}
+function updateCommunityStats(){
+ const today=new Date();today.setHours(0,0,0,0);
+ $("communityTotal").textContent=communityRecords.length;
+ $("communityPending").textContent=communityRecords.filter(x=>x.status==="Pending").length;
+ $("communityApproved").textContent=communityRecords.filter(x=>x.status==="Approved").length;
+ $("communityToday").textContent=communityRecords.filter(x=>new Date(x.created_at)>=today).length;
 }
 function renderCommunity(){
- const q=$("communitySearch").value.toLowerCase(),f=$("communityFilter").value;
- const list=communityRecords.filter(x=>(!f||x.status===f)&&[x.full_name,x.email,x.category,x.details,x.location].join(" ").toLowerCase().includes(q));
+ const q=$("communitySearch").value.toLowerCase(),f=$("communityFilter").value,t=$("communityType").value;
+ const list=communityRecords.filter(x=>(!f||x.status===f)&&(!t||x.submission_type===t)&&[x.full_name,x.email,x.category,x.details,x.location].join(" ").toLowerCase().includes(q));
  $("communityRows").innerHTML=list.length?list.map(x=>'<tr><td>'+esc(x.submission_type==="connect"?"Connect":"Community")+'</td><td><b>'+esc(x.full_name||"Anonymous")+'</b><br><span class="muted">'+esc(x.email||"")+'</span></td><td>'+esc(x.category)+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><span class="pill">'+esc(x.status)+'</span></td><td><span class="link" data-community-id="'+x.id+'">Review</span></td></tr>').join(""):'<tr><td colspan="6">No matching submissions.</td></tr>';
  document.querySelectorAll("[data-community-id]").forEach(el=>el.addEventListener("click",()=>openCommunity(el.dataset.communityId)));
 }
@@ -105,7 +118,7 @@ $("communitySave").addEventListener("click",async()=>{
  $("communityMessage").className=error?"error":"success";$("communityMessage").textContent=error?error.message:"Review saved.";
  if(!error){await loadCommunity();selectedCommunity=communityRecords.find(x=>x.id===selectedCommunity.id);if(selectedCommunity)openCommunity(selectedCommunity.id);}
 });
-$("communitySearch").addEventListener("input",renderCommunity);$("communityFilter").addEventListener("change",renderCommunity);$("communityRefresh").addEventListener("click",loadCommunity);$("communityClose").addEventListener("click",()=>$("communityDetail").classList.add("hidden"));
+$("communitySearch").addEventListener("input",renderCommunity);$("communityFilter").addEventListener("change",renderCommunity);$("communityType").addEventListener("change",renderCommunity);$("communityRefresh").addEventListener("click",loadCommunity);$("communityClose").addEventListener("click",()=>$("communityDetail").classList.add("hidden"));
 function render(){
  const q=$("search").value.toLowerCase(),f=$("filter").value;
  const list=records.filter(x=>(!f||x.status===f)&&[x.full_name,x.email,x.county_town].join(" ").toLowerCase().includes(q));
