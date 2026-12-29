@@ -962,16 +962,8 @@ details p {
         <div class="support-box">
           <form class="support-checkin-form" name="support-check-in" method="POST" data-netlify="true" action="/thank-you.html">
             <input type="hidden" name="form-name" value="support-check-in">
-            <label for="supportNeed">I would like…</label>
-            <select id="supportNeed" name="preferred_support" required>
-              <option value="Someone to listen">Someone to listen</option>
-              <option value="To feel more connected">To feel more connected</option>
-              <option value="Information about mental wellbeing">Information about mental wellbeing</option>
-              <option value="Help finding professional support">Help finding professional support</option>
-              <option value="To support someone else">To support someone else</option>
-            </select>
-            <label for="supportContext">Anything you'd like us to keep in mind? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
-            <textarea id="supportContext" name="message" maxlength="1500" placeholder="You can keep this brief. Please don't include names, medical details or anything private."></textarea>
+            <label for="supportContext">What would you like to share with HEY?</label>
+            <textarea id="supportContext" name="message" rows="6" maxlength="1500" placeholder="Share what you're feeling, what's on your mind, or anything you'd like the HEY! team to hear. Only share what feels comfortable. Please don't include private medical details or identifying information about someone else." required></textarea>
             <label class="support-consent" for="supportConsent"><input id="supportConsent" type="checkbox" name="permission_to_review" value="yes" required><span>I understand this message will be received and reviewed by the HEY! team. I will not include private medical details or information that could identify someone else.</span></label>
             <button class="btn support-submit" type="submit">Send this to HEY! <span aria-hidden="true">→</span></button>
             <p class="support-form-note">Your message is for the HEY! team to review. This is not a counselling or emergency service, and we cannot guarantee an individual reply.</p>
