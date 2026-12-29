@@ -793,3 +793,21 @@ html { scroll-padding-top:100px; }
 @media(max-width:700px) {
   html { scroll-padding-top:78px; }
 }
+
+
+/* HOME PAGE STICKY NAV FIX:
+   The homepage #app wrapper previously used overflow:hidden, which prevents
+   position:sticky from working in some browsers. Keep vertical overflow visible. */
+#app {
+  overflow:visible !important;
+}
+#app > header.container {
+  position:sticky !important;
+  top:0 !important;
+  z-index:10000 !important;
+  margin-top:0 !important;
+  background:#173f37 !important;
+}
+html {
+  scroll-padding-top:100px !important;
+}
