@@ -276,6 +276,27 @@ footer {
   height: 100px;
   object-fit: contain;
 }
+
+.gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.gallery-item{border:1px solid #e2e6df;transition:transform .25s ease,box-shadow .25s ease}
+.gallery-item:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(23,59,53,.13)}
+.gallery-item img{height:220px}
+.gallery-caption h3{color:#20342e}
+.gallery-note{text-align:center;color:#65736d;font-size:13px;margin:24px auto 0;max-width:760px;line-height:1.6}
+.share-section{text-align:left}.share-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:42px;align-items:start;max-width:1000px}
+.share-intro h2{font-size:clamp(30px,4vw,42px);line-height:1.12;margin:12px 0}.share-intro p{line-height:1.75}
+.share-intro .privacy-note{font-size:13px;color:#d5e1dc;margin-top:18px}
+.photo-submit-form{background:#fff;color:#20342e;border:1px solid #e0e6df;border-radius:22px;padding:28px;display:grid;gap:10px;box-shadow:0 12px 35px rgba(0,0,0,.1)}
+.photo-submit-form label{font-weight:700;color:#20342e;font-size:14px}
+.photo-submit-form input:not([type=checkbox]),.photo-submit-form textarea{width:100%;padding:13px 14px;border:1px solid #cbd6cd;border-radius:10px;background:#fff;color:#20342e;font:inherit}
+.photo-submit-form input[type=file]{padding:10px}.photo-submit-form input[type=checkbox]{width:18px;height:18px;accent-color:#24564d;flex:0 0 auto}
+.photo-consent{display:flex;align-items:flex-start;gap:10px;line-height:1.55;margin:8px 0}
+.photo-submit-form .btn{border:0;cursor:pointer;font:inherit;font-weight:750;margin-top:6px}
+.file-help,.form-status{color:#617168;font-size:12px;line-height:1.6}
+.gallery-item[hidden]{display:none!important}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.share-wrap{grid-template-columns:1fr;gap:24px}}
+@media(max-width:650px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-item img{height:170px}.gallery-caption{padding:12px}.photo-submit-form{padding:20px}}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:220px}}
 </style>
 <link rel="stylesheet" href="/assets/hey-theme.css?v=4">
 </head>
@@ -316,56 +337,34 @@ footer {
       <button data-filter="awareness">Awareness</button>
     </div>
 
-    <div class="gallery-grid">
-
-      <article class="gallery-item" data-category="community">
-        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85" alt="Friends together">
-        <div class="gallery-caption">
-          <h3>Stronger Together</h3>
-          <p>Beautiful moments shared in community.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item" data-category="connection">
-        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85" alt="People connecting">
-        <div class="gallery-caption">
-          <h3>Moments of Connection</h3>
-          <p>Building friendships and meaningful connections.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item" data-category="community">
-        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=85" alt="Community gathering">
-        <div class="gallery-caption">
-          <h3>Shared Moments</h3>
-          <p>Making memories together.</p>
-        </div>
-      </article>
-
-      <article class="gallery-item" data-category="awareness">
-        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85" alt="Friends sharing time">
-        <div class="gallery-caption">
-          <h3>Every Voice Matters</h3>
-          <p>Creating space for understanding and awareness.</p>
-        </div>
-      </article>
+    <div class="gallery-grid" id="galleryGrid" aria-live="polite"></div>
+    <p class="gallery-note">These are illustrative community photos. HEY! will only publish photos submitted with permission and approved by our team.</p>
 
     </div>
   </div>
 </section>
 
-<section class="share-section">
-  <h2>Have a HEY! moment to share?</h2>
-  <p>
-    We'd love to celebrate our community with you.
-    Submit your photos for review before they are added to our gallery.
-  </p>
-  <a class="btn"
-     href="mailto:heyinitiativeke@gmail.com?subject=HEY%20Moments%20Photo%20Submission">
-    Submit your photos →
-  </a>
+<section class="share-section" id="submit-photo">
+  <div class="container share-wrap">
+    <div class="share-intro"><span class="kicker">Your moment belongs here</span>
+      <h2>Share a HEY! moment 💛</h2>
+      <p>Have a photo that captures kindness, connection or community? Send it to us for review. Selected photos may be featured in the gallery.</p>
+      <p class="privacy-note">Upload only photos you own or have permission to share. Avoid private or sensitive information. For anyone under 18, a parent or guardian must provide permission.</p>
+    </div>
+    <form class="photo-submit-form" name="gallery-photo-submission" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thank-you.html">
+      <input type="hidden" name="form-name" value="gallery-photo-submission">
+      <p hidden><label>Leave this empty <input name="bot-field"></label></p>
+      <label for="photo-name">Your name</label><input id="photo-name" name="name" type="text" autocomplete="name" placeholder="Name or nickname" required>
+      <label for="photo-email">Email address</label><input id="photo-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="photo-caption">Tell us about this moment</label><textarea id="photo-caption" name="caption" rows="3" placeholder="A short caption (optional)"></textarea>
+      <label for="photo-file">Choose a photo</label><input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+      <small class="file-help">JPG, PNG or WEBP · Maximum 10 MB</small>
+      <label class="photo-consent"><input type="checkbox" name="permission_confirmed" value="yes" required> I confirm I own this photo or have permission to share it, and I agree that HEY! may review it for possible publication.</label>
+      <button class="btn" type="submit">Send photo for review →</button>
+      <p class="form-status" role="status">Your photo will not appear publicly until it has been reviewed and approved.</p>
+    </form>
+  </div>
 </section>
-
 <footer class="footer hey-shared-footer"><div class="container"><div class="footer-top">
 <div class="footer-brand"><a class="brand" href="index.html"><img src="hey-logo.png" alt="HEY! Initiative" class="hey-footer-logo"><span><small>Mental health &amp; emotional support</small></span></a><p>A community-first initiative creating space for emotional wellbeing, connection and compassionate conversations.</p></div>
 <div class="footer-column"><h4>Discover</h4><div class="footer-links"><a href="about.html">About HEY!</a><a href="programs.html">Programs</a><a href="stories.html">Stories</a><a href="events.html">Events &amp; news</a><a href="gallery.html">HEY! Moments</a><a href="support.html">Find support</a></div></div>
@@ -379,52 +378,31 @@ footer {
 </div>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const filterButtons = document.querySelectorAll(".filters button");
-const galleryItems = document.querySelectorAll(".gallery-item");
-
-filterButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-
-    const filter = button.dataset.filter;
-
-    galleryItems.forEach(item => {
-      item.style.display =
-        filter === "all" || item.dataset.category === filter
-          ? "block"
-          : "none";
-    });
-  });
-});
-
-const lightbox = document.getElementById("lightbox");
-const lightboxImage = document.getElementById("lightboxImage");
-
-document.querySelectorAll(".gallery-item img").forEach(img => {
-  img.addEventListener("click", () => {
-    lightboxImage.src = img.src;
-    lightbox.classList.add("open");
-  });
-});
-
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightboxImage.src = "";
-}
-
-document.querySelector(".lightbox-close")
-  .addEventListener("click", closeLightbox);
-
-lightbox.addEventListener("click", event => {
-  if (event.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") closeLightbox();
-});
+(() => {
+ const grid=document.getElementById("galleryGrid"); if(!grid)return;
+ const cats=["community","connection","awareness"];
+ const captions=[
+ ["Stronger Together","Small moments of belonging can make a lasting difference."],
+ ["A Place to Belong","Making room for every voice and every story."],
+ ["Kindness in Action","A little kindness can brighten someone's day."],
+ ["Shared Smiles","Connection grows when we show up for one another."],
+ ["Community Spirit","Together, we can create a more caring community."],
+ ["Listening Matters","Sometimes the greatest support begins with listening."]
+ ];
+ const known=["photo-1529156069898-49953e39b3ac","photo-1511632765486-a01980e01a18","photo-1528605248644-14dd04022da1","photo-1517486808906-6ca8b3f04846"];
+ for(let i=0;i<100;i++){
+  const cat=cats[i%3], cap=captions[i%captions.length];
+  const src=i<4?"https://images.unsplash.com/"+known[i]+"?auto=format&fit=crop&w=900&q=80":"https://picsum.photos/seed/hey-community-"+(i+1)+"/900/650";
+  const card=document.createElement("article");card.className="gallery-item";card.dataset.category=cat;
+  const img=document.createElement("img");img.src=src;img.alt=cap[0]+" — illustrative community photo";img.loading="lazy";img.decoding="async";
+  img.addEventListener("click",()=>{const box=document.getElementById("lightbox"),large=document.getElementById("lightboxImage");large.src=img.currentSrc||img.src;large.alt=img.alt;box.classList.add("open");});
+  const info=document.createElement("div");info.className="gallery-caption";const h=document.createElement("h3");h.textContent=cap[0];const p=document.createElement("p");p.textContent=cap[1];info.append(h,p);card.append(img,info);grid.append(card);
+ }
+ document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));grid.querySelectorAll(".gallery-item").forEach(card=>card.hidden=!(b.dataset.filter==="all"||card.dataset.category===b.dataset.filter));}));
+ const box=document.getElementById("lightbox"),large=document.getElementById("lightboxImage");
+ const close=()=>{box.classList.remove("open");large.src="";};
+ document.querySelector(".lightbox-close").addEventListener("click",close);box.addEventListener("click",e=>{if(e.target===box)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+})();
 </script>
 
 <script src="assets/hey-transitions.js" defer></script>
