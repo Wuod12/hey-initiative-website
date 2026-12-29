@@ -19,7 +19,10 @@ exports.handler = async (event) => {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim())) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please enter a valid email address." }) };
     }
-    if (!Array.isArray(body.preferred_roles) || body.preferred_roles.length < 1) {\n      return { statusCode: 400, headers, body: JSON.stringify({ error: "Please select at least one volunteer role." }) };\n    }\n    if (body.confirmed_18_plus !== true || body.privacy_consent !== true || body.safeguarding_acknowledged !== true) {
+    if (!Array.isArray(body.preferred_roles) || body.preferred_roles.length < 1) {
+      return { statusCode: 400, headers, body: JSON.stringify({ error: "Please select at least one volunteer role." }) };
+    }
+    if (body.confirmed_18_plus !== true || body.privacy_consent !== true || body.safeguarding_acknowledged !== true) {
       return { statusCode: 400, headers, body: JSON.stringify({ error: "Please confirm the required eligibility and acknowledgements." }) };
     }
     const url = process.env.SUPABASE_URL;
