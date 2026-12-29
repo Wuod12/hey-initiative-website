@@ -84,3 +84,44 @@ h1,h2,h3,.card h3,.story-copy h2{color:#20342e}
 .support-section{background:#24564d!important;color:#fff!important}
 .support-section h1,.support-section h2,.support-section h3,
 .support-section p{color:#fff}
+
+
+/* HEY! contrast repair: light story panels must use dark readable text.
+   Keep dark-green sections white; only correct the pale story panels. */
+.story-panel,
+.story-panel:not(.support-section) {
+  background: #eef2ec !important;
+  color: #20342e !important;
+}
+.story-panel .story-copy,
+.story-panel .story-copy h1,
+.story-panel .story-copy h2,
+.story-panel .story-copy h3,
+.story-panel .story-copy .quote,
+.story-panel .story-copy .quote *,
+.story-panel .story-copy strong,
+.story-panel .story-copy p,
+.story-panel .story-copy li {
+  color: #20342e !important;
+}
+.story-panel .story-copy p {
+  color: #52645c !important;
+}
+.story-panel .story-copy .kicker {
+  color: #8a6231 !important;
+}
+.story-panel .story-copy .btn,
+.story-panel .story-copy .btn * {
+  color: #24332d !important;
+}
+
+/* Display the official HEY! mark in white on every forest-green header. */
+#app > header .brand img,
+header .brand img {
+  filter: brightness(0) invert(1) !important;
+  object-fit: contain;
+}
+#app > header .brand,
+#app > header .brand small {
+  color: #fff !important;
+}
