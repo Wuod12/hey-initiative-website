@@ -540,3 +540,22 @@ body main .voice-form .voice-form-footer .btn {
   body main .voice-form .voice-form-footer { align-items:stretch !important; flex-direction:column !important; }
   body main .voice-form .voice-form-footer .btn { width:100% !important; }
 }
+
+
+/* Social brand marks supplied by HEY! — keep crisp, consistent sizing. */
+body .contact-card .contact-icon {
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  width:48px !important; height:48px !important; border-radius:14px !important;
+  background:#f4f5ef !important; padding:8px !important; overflow:hidden;
+}
+body .contact-card .contact-icon img {
+  display:block !important; width:100% !important; height:100% !important;
+  object-fit:contain !important;
+}
+body footer .social-link {
+  display:inline-flex !important; align-items:center !important; gap:9px !important;
+}
+body footer .social-link img {
+  display:inline-block !important; width:22px !important; height:22px !important;
+  object-fit:contain !important; vertical-align:middle;
+}
