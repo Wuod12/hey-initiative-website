@@ -552,3 +552,13 @@ body header.hey-site-header .links a.donate,#app>header.container .nav-cta{
 .about-text-link{color:#f0c987!important;font-weight:750;text-decoration:none}
 .about-text-link:hover{text-decoration:underline}
 @media(max-width:760px){.about-intro{padding-top:10px;text-align:left}.about-intro h2,.about-intro p{margin-left:0}.about-values{grid-template-columns:1fr;gap:18px;padding:15px 0 45px}.about-actions{align-items:flex-start;flex-direction:column;gap:8px}}
+
+/* Programs page: clear purpose and participation pathways */
+body main>.cards .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+body main>.cards .card .tag{order:0;margin:0 0 4px;}
+body main>.cards .card .symbol{margin:0 0 2px;}
+body main>.cards .card p{margin:4px 0;color:var(--hey-muted)!important;}
+body main>.cards .card p strong{color:var(--hey-ink)!important;}
+body main>.cards .card .program-link{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:12px;color:var(--hey-green);font-weight:800;text-decoration:none;}
+body main>.cards .card .program-link:hover{text-decoration:underline;}
+body main>.cards .card .program-link:focus-visible{outline:3px solid #d8aa58;outline-offset:4px;border-radius:5px;}
