@@ -820,6 +820,70 @@ details p {
 @media(max-width:850px){.support-section .support-wrap{grid-template-columns:1fr;gap:25px}.hey-chat-thread{max-height:240px}}
 @media(max-width:560px){.support-box{padding:20px}.hey-chat-status{font-size:0}.hey-chat-status i{width:9px;height:9px}.hey-chat-message{max-width:96%}.hey-chat-choice{font-size:.75rem}}
 
+
+/* Accessibility and spacing corrections for the HEY! conversation panel */
+.hey-chat-thread .hey-from-team,
+.hey-chat-thread .hey-from-team p,
+.hey-chat-thread .hey-from-team .hey-chat-name{
+  color:#20342e!important;
+  -webkit-text-fill-color:#20342e!important;
+}
+.hey-chat-thread .hey-from-team{
+  width:fit-content;
+  max-width:min(90%,520px);
+  min-height:0;
+  padding:13px 16px;
+  background:#edf3ee!important;
+  border:1px solid #dce8de!important;
+}
+.hey-chat-thread .hey-from-team p{
+  display:block;
+  margin:0!important;
+  line-height:1.55;
+}
+#heyChatCompose{
+  display:grid;
+  gap:8px;
+  padding-top:8px;
+  border-top:0!important;
+}
+#heyChatCompose > label:not(.support-consent){
+  display:block!important;
+  width:100%;
+  margin:4px 0 0!important;
+  padding:0!important;
+  text-align:left!important;
+  color:#f5f7f5!important;
+  -webkit-text-fill-color:#f5f7f5!important;
+  line-height:1.45;
+}
+#heyChatCompose > label:not(.support-consent) span{
+  display:inline!important;
+  color:#d4dfd9!important;
+  -webkit-text-fill-color:#d4dfd9!important;
+  font-size:.82em;
+}
+#heyChatCompose textarea{
+  margin:0!important;
+  min-height:92px;
+}
+#heyChatCompose select{
+  margin:0!important;
+}
+#heyChatCompose .support-consent{
+  margin:6px 0 0!important;
+}
+.hey-conversation-form{
+  row-gap:9px!important;
+}
+.hey-chat-status-message{
+  color:#f5f7f5!important;
+}
+@media(max-width:560px){
+  .hey-chat-thread .hey-from-team{max-width:96%}
+  #heyChatCompose{gap:7px}
+}
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="/assets/hey-theme.css?v=4">
