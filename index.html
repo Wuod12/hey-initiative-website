@@ -790,6 +790,36 @@ details p {
 .support-checkin-form .support-submit{justify-self:start;margin-top:2px;cursor:pointer}
 .support-checkin-form .support-form-note{margin:0;color:#cbd6d1!important;font-size:.78rem;line-height:1.55}
 @media(max-width:600px){.support-checkin-form .support-submit{width:100%}}
+
+/* HEY! guided, two-way support conversation */
+.support-section .support-wrap{grid-template-columns:.85fr 1.15fr;gap:44px}
+.support-direct-contact{display:grid;gap:6px;margin:28px 0;padding:17px 18px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(255,255,255,.07)}
+.support-direct-contact span{font-size:.78rem;color:rgba(255,255,255,.7);font-weight:700}
+.support-direct-contact a{color:var(--site-secondary);font-weight:850;text-decoration:none}
+.support-boundary{font-size:.78rem!important;opacity:.82}
+.hey-chat{color:#20342e}.hey-chat-top{display:flex;align-items:center;gap:11px;padding-bottom:18px;border-bottom:1px solid #e3e9e3}
+.hey-chat-avatar{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#24564d;color:#fff;font-weight:900}
+.hey-chat-top strong,.hey-chat-top small{display:block}.hey-chat-top strong{font-size:.9rem}.hey-chat-top small{font-size:.72rem;color:#6b7a72}
+.hey-chat-status{margin-left:auto;font-size:.68rem;color:#64766c;white-space:nowrap}.hey-chat-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#64a57d;margin-right:5px}
+.hey-chat-thread{display:grid;gap:13px;padding:19px 0;max-height:270px;overflow:auto;scroll-behavior:smooth}
+.hey-chat-message{max-width:90%;padding:13px 15px;border-radius:16px;line-height:1.6;font-size:.86rem}.hey-chat-message p{margin:0}
+.hey-from-team{background:#edf3ee;border:1px solid #dce8de;border-bottom-left-radius:5px;justify-self:start}
+.hey-from-you{background:#24564d;color:#fff;border-bottom-right-radius:5px;justify-self:end}
+.hey-chat-name{display:block;font-size:.65rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;opacity:.72}
+#heyChatFollowup{padding:15px 0 3px}.hey-chat-prompt{font-size:.9rem;font-weight:800;margin:0 0 12px}
+.hey-chat-choices{display:flex;flex-wrap:wrap;gap:8px}
+.hey-chat-choice{border:1px solid #b8cbc0;background:#f7faf6;color:#24564d;border-radius:22px;padding:9px 13px;font:inherit;font-size:.78rem;font-weight:750;cursor:pointer}
+.hey-chat-choice:hover,.hey-chat-choice:focus-visible{background:#e6f0e7;border-color:#24564d;outline:2px solid #e8b96c;outline-offset:2px}
+#heyChatCompose{display:grid;gap:9px;padding-top:16px;border-top:1px solid #e3e9e3}
+#heyChatCompose label{margin:4px 0 0!important;color:#20342e!important}#heyChatCompose label span{font-weight:500;color:#6b7a72}
+#heyChatCompose input:not([type=checkbox]){width:100%;padding:13px 14px;border:1px solid #aebfb7;border-radius:11px;background:#1d2926;color:#fff;font:inherit}
+#heyChatCompose input::placeholder{color:#cbd6d1}#heyChatCompose select{min-height:48px}#heyChatCompose textarea{min-height:90px}
+#heyChatCompose .support-consent{margin:8px 0 2px}
+.hey-chat-status-message{min-height:1.2em;margin:4px 0 0;font-size:.8rem;color:#24564d}
+#heyChatCompose[hidden],#heyChatFollowup[hidden],#supportContactWrap[hidden]{display:none!important}
+@media(max-width:850px){.support-section .support-wrap{grid-template-columns:1fr;gap:25px}.hey-chat-thread{max-height:240px}}
+@media(max-width:560px){.support-box{padding:20px}.hey-chat-status{font-size:0}.hey-chat-status i{width:9px;height:9px}.hey-chat-message{max-width:96%}.hey-chat-choice{font-size:.75rem}}
+
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="/assets/hey-theme.css?v=4">
@@ -957,21 +987,51 @@ details p {
   </div>
 </section>   
 <section class="section support-section" id="support">
-      <div class="container support-wrap">
-        <div class="support-intro"><div class="kicker">Start where you are</div><h2>What would feel helpful right now?</h2><p>You don't need to have everything figured out. Choose what feels closest, and we'll suggest a gentle next step. You can keep things general you don't need to share private details here.</p><p>HEY! is a community initiative, not a clinical or emergency service. We can help you think about options and finding appropriate support.</p></div>
-        <div class="support-box">
-          <form class="support-checkin-form" name="support-check-in" method="POST" data-netlify="true" action="/thank-you.html">
-            <input type="hidden" name="form-name" value="support-check-in">
-            <label for="supportContext">What would you like to share with HEY?</label>
-            <textarea id="supportContext" name="message" rows="6" maxlength="1500" placeholder="Share what you're feeling, what's on your mind, or anything you'd like the HEY! team to hear. Only share what feels comfortable. Please don't include private medical details or identifying information about someone else." required></textarea>
-            <label class="support-consent" for="supportConsent"><input id="supportConsent" type="checkbox" name="permission_to_review" value="yes" required><span>I understand this message will be received and reviewed by the HEY! team. I will not include private medical details or information that could identify someone else.</span></label>
-            <button class="btn support-submit" type="submit">Send this to HEY! <span aria-hidden="true">→</span></button>
-            <p class="support-form-note">Your message is for the HEY! team to review. This is not a counselling or emergency service, and we cannot guarantee an individual reply.</p>
-          </form>
-          <p class="safety-note"><strong>Need urgent help?</strong> If you or someone else may be in immediate danger, contact local emergency services or go to the nearest hospital now. Do not wait for a reply from this website.</p>
-        </div>
+  <div class="container support-wrap">
+    <div class="support-intro">
+      <div class="kicker">Start where you are</div>
+      <h2>What would feel helpful right now?</h2>
+      <p>You don't need to have everything figured out. Choose what feels closest and we'll take it one gentle step at a time.</p>
+      <p>This is a guided conversation with HEY! You can keep things general, skip a question or stop whenever you want.</p>
+      <div class="support-direct-contact"><span>Prefer a direct conversation?</span><a href="https://wa.me/254714397317?text=Hello%20HEY%21%20I%27d%20like%20to%20talk." target="_blank" rel="noopener">Chat with HEY! on WhatsApp ↗</a></div>
+      <p class="support-boundary">HEY! is a community initiative, not a counselling, clinical or emergency service. This guided check-in is not monitored live.</p>
+    </div>
+    <div class="support-box">
+      <div class="hey-chat">
+        <div class="hey-chat-top"><span class="hey-chat-avatar">H!</span><div><strong>A little space with HEY!</strong><small>Guided community check-in</small></div><span class="hey-chat-status"><i></i> Here with you</span></div>
+        <div class="hey-chat-thread" id="heyChatThread" aria-live="polite"><div class="hey-chat-message hey-from-team"><span class="hey-chat-name">HEY!</span><p>Hi there. 💛 We're glad you stopped by. You don't need the perfect words. Let's start with what feels closest.</p></div></div>
+        <form class="support-checkin-form hey-conversation-form" name="support-check-in" method="POST" data-netlify="true" action="/thank-you.html">
+          <input type="hidden" name="form-name" value="support-check-in">
+          <input type="hidden" name="support_category" id="supportCategory" value="">
+          <input type="hidden" name="conversation_path" id="conversationPath" value="">
+          <label for="supportCategorySelect">I would like...</label>
+          <select id="supportCategorySelect" name="support_category_choice" required>
+            <option value="" selected disabled>Choose an option…</option>
+            <option value="Someone to listen">I just need someone to listen</option>
+            <option value="Feeling overwhelmed">I'm feeling overwhelmed</option>
+            <option value="Worried about someone">I'm worried about someone else</option>
+            <option value="Finding support">I'd like help finding support</option>
+            <option value="Connecting with community">I'd like to connect with the HEY! community</option>
+            <option value="Not sure">I'm not quite sure yet</option>
+          </select>
+          <div id="heyChatFollowup" hidden><p class="hey-chat-prompt" id="heyChatPrompt"></p><div class="hey-chat-choices" id="heyChatChoices"></div></div>
+          <div id="heyChatCompose">
+            <label for="supportContext">Anything you'd like us to keep in mind? <span>(optional)</span></label>
+            <textarea id="supportContext" name="message" rows="3" maxlength="1500" placeholder="Share a little, or leave this blank. Please don't include private medical details or identifying information about someone else."></textarea>
+            <label for="supportReplyMethod">Would you like someone from HEY! to get back to you?</label>
+            <select id="supportReplyMethod" name="reply_preference"><option value="No reply needed">No, I'm just sharing</option><option value="Email">Yes, by email</option><option value="WhatsApp">Yes, by WhatsApp</option></select>
+            <div id="supportContactWrap" hidden><label for="supportContact">Your email address or WhatsApp number</label><input id="supportContact" name="contact_details" type="text" maxlength="120" placeholder="Enter the contact detail you prefer"></div>
+            <label class="support-consent" for="supportConsent"><input id="supportConsent" type="checkbox" name="permission_to_review" value="yes" required><span>I agree that HEY! may review this message and, if I request a reply, contact me using the details I provide. I will not include private medical details or identifying information about others.</span></label>
+            <button class="btn support-submit" type="submit">Send my message to HEY! <span aria-hidden="true">→</span></button>
+            <p class="support-form-note">A team member may follow up using your chosen contact method. Replies are not instant, and we cannot guarantee an individual response.</p>
+          </div>
+          <p id="heyChatStatus" class="hey-chat-status-message" role="status" aria-live="polite"></p>
+        </form>
       </div>
-    </section>
+      <p class="safety-note"><strong>Need urgent help?</strong> If you or someone else may be in immediate danger, call 999 or 112, or go to the nearest hospital now. Do not wait for a reply from this website.</p>
+    </div>
+  </div>
+</section>
 
     <!-- Interest registration is handled on get-involved.html to avoid duplicate forms on the homepage. -->
 
@@ -1186,6 +1246,7 @@ backToTop.addEventListener("click", function () {
 </script>
 
 <script src="assets/hey-forms.js?v=1" defer></script>
+<script src="assets/hey-support-conversation.js?v=1" defer></script>
 <script src="assets/hey-transitions.js" defer></script>
 </body>
 </html>
