@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
 /* HEY! shared visual system — consistent across every public page */
 :root{
   color-scheme:light;
@@ -274,4 +276,157 @@ body .form-panel .consent span,
 body label.consent span { color:#40534b !important; }
 body .form-card a, body .form-panel a, body label.consent a {
   color:#24564d !important; text-decoration:underline;
+}
+
+
+/* HEY! DESIGN SYSTEM v6 — typography and contrast correction.
+   Playfair Display gives headings a distinctive editorial character;
+   DM Sans keeps paragraphs, controls and navigation clear at all sizes. */
+:root {
+  --hey-font-body: "DM Sans", "Segoe UI", sans-serif;
+  --hey-font-display: "Playfair Display", Georgia, serif;
+}
+html, body, button, input, select, textarea {
+  font-family: var(--hey-font-body) !important;
+}
+h1,h2,h3,h4,h5,h6,
+.hero h1,.section-head h2,.floating-note strong,
+blockquote,.quote,.photo-caption {
+  font-family: var(--hey-font-display) !important;
+  letter-spacing: -0.025em !important;
+}
+body { color:#20342e !important; background:#f7f5ef !important; }
+main { color:#20342e; }
+
+/* Homepage hero: full-width forest panel with consistent high-contrast copy. */
+#app main > section.container.hero,
+main > section.container.hero,
+main .hero {
+  background:#173b35 !important;
+  color:#f8f6f0 !important;
+}
+#app main > section.container.hero {
+  width:100vw !important;
+  max-width:none !important;
+  margin-left:calc(50% - 50vw) !important;
+  margin-right:calc(50% - 50vw) !important;
+  padding-left:max(24px,calc((100vw - 1160px)/2)) !important;
+  padding-right:max(24px,calc((100vw - 1160px)/2)) !important;
+}
+#app main > section.container.hero h1,
+#app main > section.container.hero h1 *,
+#app main > section.container.hero .hero-copy,
+#app main > section.container.hero .micro-note,
+#app main > section.container.hero .micro-note *,
+#app main > section.container.hero .eyebrow {
+  color:#f8f6f0 !important;
+}
+#app main > section.container.hero h1 .accent,
+#app main > section.container.hero .accent {
+  color:#e8b96c !important;
+  font-style:italic;
+}
+#app main > section.container.hero .hero-copy {
+  color:#dce7e1 !important;
+}
+#app main > section.container.hero .micro-note {
+  color:#c4d2cb !important;
+}
+#app main > section.container.hero .eyebrow {
+  background:#254a42 !important;
+}
+#app main > section.container.hero .eyebrow-dot { background:#e8b96c !important; }
+#app main > section.container.hero .btn.secondary {
+  color:#fff !important;
+  border:1px solid #e8b96c !important;
+  background:transparent !important;
+}
+#app main > section.container.hero .btn:not(.secondary) {
+  background:#e8b96c !important;color:#20342e !important;
+}
+#app main > section.container.hero .floating-note {
+  background:#102d28 !important;
+  border-color:#55736a !important;
+}
+#app main > section.container.hero .floating-note strong,
+#app main > section.container.hero .floating-note span {
+  color:#f8f6f0 !important;
+}
+#app main > section.container.hero .floating-note .note-icon {
+  background:#f5e4c7 !important;color:#20342e !important;
+}
+#app main > section.container.hero .photo-caption {
+  color:#fff !important;
+}
+
+/* Light content areas and cards use dark ink; secondary copy remains readable. */
+body main :where(.section,.section-head,.story-panel,.card,.role,.form-card,
+ .form-panel,.contact-card,.support-card,.story-card,.event-card,.gallery-card,
+ .panel,.empty,.event-empty,.faq details,.join-card,.notice,.form-shell) {
+  color:#20342e !important;
+}
+body main :where(.section,.section-head,.story-panel,.card,.role,.form-card,
+ .form-panel,.contact-card,.support-card,.story-card,.event-card,.gallery-card,
+ .panel,.empty,.event-empty,.faq details,.join-card,.notice,.form-shell)
+ :where(h1,h2,h3,h4,h5,h6,summary,label,legend,strong,b,span:not(.icon):not(.symbol)) {
+  color:#20342e !important;
+}
+body main :where(.section,.section-head,.story-panel,.card,.role,.form-card,
+ .form-panel,.contact-card,.support-card,.story-card,.event-card,.gallery-card,
+ .panel,.empty,.event-empty,.faq details,.join-card,.notice,.form-shell)
+ :where(p,li,small,.muted,.hint,.note) {
+  color:#596b63 !important;
+}
+body main :where(.section,.story-panel,.card,.role,.form-card,.form-panel,
+ .contact-card,.support-card,.story-card,.event-card,.gallery-card,.panel,
+ .empty,.event-empty,.faq details,.join-card,.notice,.form-shell) a:not(.btn) {
+  color:#24564d !important;
+}
+
+/* Dark panels are explicit exceptions: ivory copy and gold links. */
+body main :where(.support-section,.support-box,.form-aside,.band,.urgent,
+ .disclaimer,.final-cta,.dark-panel) {
+  background:#173b35 !important;color:#f8f6f0 !important;
+}
+body main :where(.support-section,.support-box,.form-aside,.band,.urgent,
+ .disclaimer,.final-cta,.dark-panel)
+ :where(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,span,div) {
+  color:#edf2ee !important;
+}
+body main :where(.support-section,.support-box,.form-aside,.band,.urgent,
+ .disclaimer,.final-cta,.dark-panel) a:not(.btn) {
+  color:#e8b96c !important;
+}
+
+/* Forms: clear labels, entered text, placeholders and consent wording. */
+body form :where(label,legend) { color:#20342e !important; }
+body form :where(input,select,textarea) {
+  color:#20342e !important;background:#fff !important;border-color:#bdcbc2 !important;
+}
+body form :where(input,select,textarea)::placeholder {
+  color:#687970 !important;opacity:1 !important;
+}
+body form :where(.consent,.consent span,.hint,.note,.muted) {
+  color:#52645c !important;
+}
+body form input[type=checkbox] { accent-color:#24564d; }
+
+/* Navigation and footer preserve the white-on-forest brand treatment. */
+#app > header, #app > header.container, footer {
+  background:#173b35 !important;color:#f8f6f0 !important;
+}
+#app > header :where(a,small,span), footer :where(p,li,small,span) {
+  color:#f0f4f0 !important;
+}
+#app > header .nav-cta, #app > header .donate {
+  background:#e8b96c !important;color:#20342e !important;
+}
+footer a { color:#e8b96c !important; }
+
+/* Mobile: maintain breathing room and avoid horizontal overflow. */
+@media(max-width:700px) {
+  #app main > section.container.hero {
+    padding-left:22px !important;padding-right:22px !important;
+  }
+  #app main > section.container.hero h1 { font-size:clamp(2.35rem,10vw,3.6rem) !important; }
 }
