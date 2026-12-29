@@ -473,3 +473,41 @@ body header.hey-site-header .links a.donate,#app>header.container .nav-cta{
 }
 .hey-resource-hero .btn.secondary{background:transparent!important;color:#fff!important;border-color:#b6cec3!important}
 .hey-resource-hero .btn:hover{transform:translateY(-2px)!important}
+
+
+/* Homepage daily encouragement panel — calm, clear and consistent with HEY! */
+.hey-daily-note-section{
+  padding:30px 0 12px!important;
+  background:#f8f6f0!important;
+}
+.hey-daily-note{
+  display:flex!important;align-items:center!important;gap:22px!important;
+  padding:26px 30px!important;border:1px solid #dce5dc!important;
+  border-radius:24px!important;background:linear-gradient(120deg,#edf2e9 0%,#fff 100%)!important;
+  box-shadow:0 14px 34px rgba(23,59,53,.07)!important;
+}
+.hey-daily-mark{
+  flex:0 0 58px!important;width:58px!important;height:58px!important;
+  display:grid!important;place-items:center!important;border-radius:19px!important;
+  background:#e8bd79!important;color:#173b35!important;font-size:1.8rem!important;
+}
+.hey-daily-copy{flex:1 1 auto!important;min-width:0!important}
+.hey-daily-copy .kicker{color:#8a642e!important}
+.hey-daily-copy h2{
+  margin:5px 0 7px!important;font-size:clamp(1.45rem,2.5vw,2rem)!important;
+  line-height:1.15!important;color:#20342e!important
+}
+.hey-daily-copy p{
+  margin:0!important;color:#52645b!important;font-size:.98rem!important;line-height:1.6!important
+}
+.hey-daily-date{display:block!important;margin-top:8px!important;color:#718078!important;font-size:.76rem!important}
+.hey-daily-note>.btn{flex:0 0 auto!important}
+@media(max-width:760px){
+ .hey-daily-note{align-items:flex-start!important;flex-wrap:wrap!important;padding:22px!important;gap:15px!important}
+ .hey-daily-mark{width:48px!important;height:48px!important;flex-basis:48px!important;font-size:1.45rem!important}
+ .hey-daily-copy{flex-basis:calc(100% - 65px)!important}
+ .hey-daily-note>.btn{margin-left:63px!important}
+}
+@media(max-width:480px){
+ .hey-daily-note>.btn{margin-left:0!important;width:100%!important}
+}
