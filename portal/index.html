@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#173b35">
-<title>Volunteer Portal | HEY! Initiative</title>
+<title>HEY! Admin & Community Desk | HEY! Initiative</title>
 <style>
 :root{--forest:#173b35;--green:#24564d;--gold:#e5b85f;--cream:#f7f5ef;--ink:#20342e;--muted:#66766e;--line:#dfe5dc;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,7 +15,7 @@ label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,selec
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="brand">HEY! Initiative <small>PRIVATE VOLUNTEER COORDINATOR PORTAL</small></div><button id="signout" class="secondary hidden">Sign out</button></div></header>
+<header><div class="bar"><div class="brand">HEY! Initiative <small>PRIVATE ADMIN & COMMUNITY DESK</small></div><button id="signout" class="secondary hidden">Sign out</button></div></header>
 <main>
 <section id="login" class="card login">
 <div class="eyebrow">Coordinator access</div><h1>Welcome back.</h1><p class="muted">Sign in with an authorised HEY! coordinator account.</p>
@@ -25,7 +25,7 @@ label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,selec
 <p class="foot">Access is restricted to coordinator accounts approved by the HEY! administrator.</p>
 </section>
 <section id="app" class="hidden">
-<div class="row" style="justify-content:space-between"><div><div class="eyebrow">Volunteer operations</div><h1>Applications</h1><p class="muted">Review applications, record decisions and track onboarding.</p></div><button id="refresh" class="secondary">Refresh</button></div>
+<div class="row" style="justify-content:space-between"><div><div class="eyebrow">Admin workspace</div><h1>Admin &amp; Community Desk</h1><p class="muted">Review every incoming form, message and volunteer application. Follow up with people directly by email.</p></div><button id="refresh" class="secondary">Refresh</button></div>
 <div class="stats">
 <div class="card stat"><span class="muted">Total applications</span><strong id="total">0</strong></div>
 <div class="card stat"><span class="muted">Pending review</span><strong id="pending">0</strong></div>
@@ -39,12 +39,12 @@ label{display:block;font-weight:750;font-size:13px;margin:13px 0 6px}input,selec
 <div class="row" style="justify-content:space-between"><div><h2>Community submissions</h2><p class="muted">Messages, stories and gallery photos awaiting coordinator review.</p></div><button id="communityRefresh" class="secondary">Refresh</button></div>
 <div class="toolbar"><input id="communitySearch" placeholder="Search name, email, category or message"><select id="communityFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select></div>
 <div class="tablewrap"><table><thead><tr><th>Type</th><th>From</th><th>Category</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="communityRows"><tr><td colspan="6">Loading submissions…</td></tr></tbody></table></div>
-<div id="communityDetail" class="detail hidden"><div class="row" style="justify-content:space-between"><h2 id="communityTitle">Submission</h2><button id="communityClose" class="secondary">Close</button></div><div id="communityFields" class="detailgrid"></div>
+<div id="communityDetail" class="detail hidden"><div class="row" style="justify-content:space-between"><h2 id="communityTitle">Submission</h2><button id="communityClose" class="secondary">Close</button></div><div id="communityFields" class="detailgrid"></div><div class="actions"><a id="communityReply" class="link" href="#" target="_blank" rel="noopener">Reply by email ↗</a></div>
 <label for="communityStatus">Review decision</label><select id="communityStatus"><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select>
 <label for="communityNotes">Coordinator notes (internal)</label><textarea id="communityNotes" rows="4" placeholder="Internal review notes…"></textarea>
 <div class="actions"><button id="communitySave">Save review</button></div><p id="communityMessage" role="status"></p></div>
 </section>
-<section id="detail" class="card detail hidden"><div class="row" style="justify-content:space-between"><h2 id="detailname">Applicant</h2><button id="close" class="secondary">Close</button></div><div id="detailfields" class="detailgrid"></div>
+<section id="detail" class="card detail hidden"><div class="row" style="justify-content:space-between"><h2 id="detailname">Applicant</h2><button id="close" class="secondary">Close</button></div><div id="detailfields" class="detailgrid"></div><div class="actions"><a id="applicantReply" class="link" href="#" target="_blank" rel="noopener">Contact applicant by email ↗</a></div>
 <label for="status">Application decision</label><select id="status"><option>Pending</option><option>Approved</option><option>On Hold</option><option>Declined</option></select>
 <label for="onboarding">Onboarding progress</label><select id="onboarding"><option>Not started</option><option>Contacted</option><option>Conversation scheduled</option><option>Orientation pending</option><option>Orientation complete</option><option>Active</option><option>Paused</option><option>Completed</option></select>
 <label for="notes">Coordinator notes (internal)</label><textarea id="notes" rows="4" placeholder="Record relevant, non-sensitive review notes…"></textarea>
@@ -96,7 +96,7 @@ async function openCommunity(id){
  const fields=[["Name",x.full_name],["Email",x.email],["Phone",x.phone],["Location",x.location],["Category",x.category],["Message / story",x.details],["Display preference",x.display_preference],["Permission to publish",x.publication_permission?"Yes":"No"],["Received",new Date(x.created_at).toLocaleString()]];
  if(x.attachment_path){const {data,error}=await client.storage.from("hey-community-submissions").createSignedUrl(x.attachment_path,3600);fields.push(["Photo",error?"Unable to create secure preview":'<a target="_blank" rel="noopener" href="'+esc(data.signedUrl)+'">Open submitted photo (1 hour link)</a>']);}
  $("communityFields").innerHTML=fields.map(([k,v])=>'<div class="field"><b>'+esc(k)+'</b>'+ (k==="Photo"&&v.startsWith("<a ")?v:esc(v||"—"))+'</div>').join("");
- $("communityStatus").value=x.status;$("communityNotes").value=x.review_notes||"";$("communityMessage").textContent="";$("communityDetail").scrollIntoView({behavior:"smooth",block:"start"});
+ $("communityReply").href=x.email?"mailto:"+encodeURIComponent(x.email)+"?subject="+encodeURIComponent("HEY! Initiative — following up on your message"):"#";$("communityReply").style.pointerEvents=x.email?"auto":"none";$("communityReply").style.opacity=x.email?"1":".45";$("communityStatus").value=x.status;$("communityNotes").value=x.review_notes||"";$("communityMessage").textContent="";$("communityDetail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("communitySave").addEventListener("click",async()=>{
  if(!selectedCommunity)return;
@@ -118,7 +118,7 @@ function openDetail(id){
  $("detail").classList.remove("hidden");$("detailname").textContent=current.full_name;
  const fields=[["Email",current.email],["Phone",current.phone],["Location",current.county_town],["Roles",(current.preferred_roles||[]).join(", ")],["Availability",current.availability],["Skills",current.skills],["Motivation",current.motivation],["Received",new Date(current.created_at).toLocaleString()]];
  $("detailfields").innerHTML=fields.map(([k,v])=>'<div class="field"><b>'+esc(k)+'</b>'+esc(v||"—")+'</div>').join("");
- $("status").value=current.status;$("onboarding").value=current.onboarding_status;$("notes").value=current.review_notes||"";$("detailmsg").textContent="";$("history").textContent="";$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+ $("applicantReply").href=current.email?"mailto:"+encodeURIComponent(current.email)+"?subject="+encodeURIComponent("HEY! Initiative — volunteer application follow-up"):"#";$("applicantReply").style.pointerEvents=current.email?"auto":"none";$("applicantReply").style.opacity=current.email?"1":".45";$("status").value=current.status;$("onboarding").value=current.onboarding_status;$("notes").value=current.review_notes||"";$("detailmsg").textContent="";$("history").textContent="";$("detail").scrollIntoView({behavior:"smooth",block:"start"});
 }
 $("save").addEventListener("click",async()=>{
  if(!current)return;const old=current.status;const next=$("status").value;
