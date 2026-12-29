@@ -8,6 +8,12 @@
   </url>
 
   <url>
+    <loc>https://hey-initiative-ke.netlify.app/resources.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://hey-initiative-ke.netlify.app/gallery.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
