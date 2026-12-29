@@ -843,49 +843,46 @@ details p {
 </section>
 
 
- <section class="section container" id="your-voice">
+ <section class="section container voice-section" id="your-voice">
   <div class="section-head">
     <div class="kicker">Every voice matters</div>
     <h2>Your Voice Matters <span class="accent">💛</span></h2>
-    <p>
-      A kind word, a message of hope or a personal reflection
-      can make someone's day a little brighter.
-    </p>
+    <p>A kind word, a message of hope or a personal reflection can make someone's day a little brighter.</p>
   </div>
 
-  <div class="card">
-    <h3>Share a message with our community</h3>
-    <p>
-      Share an encouraging message or reflection.
-      Every submission will be reviewed before publication.
-    </p>
+  <div class="card voice-panel">
+    <div class="voice-panel-heading">
+      <span class="voice-panel-icon" aria-hidden="true">✦</span>
+      <div>
+        <h3>Share a message with our community</h3>
+        <p>Your words can offer encouragement. Every submission is reviewed before anything is considered for publication.</p>
+      </div>
+    </div>
 
-    <form action="https://formsubmit.co/heyinitiativeke@gmail.com" method="POST">
+    <form class="voice-form" action="https://formsubmit.co/heyinitiativeke@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New Your Voice Matters Submission">
 
-      <label for="voiceName">Your name (optional)</label>
-      <input type="text" id="voiceName" name="name" placeholder="Your name or nickname">
+      <div class="voice-field">
+        <label for="voiceName">Your name <span>(optional)</span></label>
+        <input type="text" id="voiceName" name="name" placeholder="Enter your name or nickname" autocomplete="name">
+      </div>
 
-      <label for="voiceMessage">Your message</label><textarea id="voiceMessage" name="message" rows="4"
-        placeholder="Share a kind word, reflection or message of hope..."
-        required></textarea>
+      <div class="voice-field">
+        <label for="voiceMessage">Your message</label>
+        <textarea id="voiceMessage" name="message" rows="6" placeholder="Share a kind word, reflection or message of hope..." required></textarea>
+        <small>Keep it kind and general. Please don't include private medical details or information that could identify another person.</small>
+      </div>
 
-      <label style="display:flex;gap:10px;align-items:flex-start;margin:15px 0;">
-        <input type="checkbox" name="permission" value="Yes" required>
-        <span>
-          I give HEY! permission to review my message for possible
-          publication. I understand it will not be published without
-          further approval.
-        </span>
+      <label class="voice-consent" for="voicePermission">
+        <input type="checkbox" id="voicePermission" name="permission" value="Yes" required>
+        <span>I give HEY! permission to review my message for possible publication. I understand it will not be published without further approval.</span>
       </label>
 
-      <button type="submit" class="btn gold">Submit My Message →</button>
+      <div class="voice-form-footer">
+        <button type="submit" class="btn gold">Submit My Message <span aria-hidden="true">→</span></button>
+        <small>Your message will be treated with care and reviewed by the HEY! team.</small>
+      </div>
     </form>
-
-    <small>
-      Please don't include private medical details or information
-      that could identify another person.
-    </small>
   </div>
 </section>
 <section class="section container" id="community-stories">
