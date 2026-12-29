@@ -24,7 +24,7 @@ exports.handler = async (event) => {
    if(!["image/jpeg","image/png","image/webp"].includes(mime))return reply(400,{error:"Please upload a JPG, PNG or WEBP image."});
    const raw=b.file.data.replace(/^data:[^,]+,?/,"");
    const bytes=Buffer.from(raw,"base64");
-   if(!bytes.length||bytes.length>10*1024*1024)return reply(400,{error:"Please choose an image smaller than 10 MB."});
+   if(!bytes.length||bytes.length>4*1024*1024)return reply(400,{error:"Please choose an image smaller than 4 MB."});
    const ext=mime==="image/jpeg"?"jpg":mime.split("/")[1];
    attachment_path="incoming/"+Date.now()+"-"+require("crypto").randomUUID()+"."+ext;
    const up=await fetch(base+"/storage/v1/object/hey-community-submissions/"+attachment_path,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":mime,"x-upsert":"false"},body:bytes});
