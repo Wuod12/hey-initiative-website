@@ -704,3 +704,73 @@ body :where(button,.btn,a.btn):active { transform:translateY(1px) scale(.985); }
     height:44px !important; min-height:44px !important; border-radius:13px !important;
   }
 }
+
+
+/* NAVIGATION ALIGNMENT FIX — keep every desktop link on one clean baseline. */
+#app > header.container .nav {
+  min-height:88px !important;
+  height:auto !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  gap:14px !important;
+}
+#app > header.container .brand {
+  flex:0 0 auto !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  min-width:0 !important;
+  white-space:nowrap !important;
+}
+#app > header.container .brand img {
+  display:block !important;
+  height:66px !important;
+  width:auto !important;
+  max-width:88px !important;
+  object-fit:contain !important;
+  flex:0 0 auto !important;
+}
+#app > header.container .brand small {
+  display:block !important;
+  margin:0 !important;
+  font-size:clamp(8px,.68vw,10px) !important;
+  line-height:1.35 !important;
+  letter-spacing:.12em !important;
+  white-space:nowrap !important;
+}
+#app > header.container .nav-links {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:clamp(7px,.9vw,13px) !important;
+  white-space:nowrap !important;
+  font-size:clamp(11px,.82vw,13px) !important;
+}
+#app > header.container .nav-links a {
+  display:inline-flex !important;
+  align-items:center !important;
+  white-space:nowrap !important;
+  font-size:inherit !important;
+  line-height:1.25 !important;
+}
+#app > header.container .nav-cta {
+  flex:0 0 auto !important;
+  padding:12px 17px !important;
+  white-space:nowrap !important;
+  line-height:1.2 !important;
+}
+#app > header.container .menu-toggle { flex:0 0 42px !important; }
+@media (max-width:1100px) {
+  #app > header.container .nav { min-height:78px !important; align-items:center !important; }
+  #app > header.container .nav-links { display:none !important; }
+  #app > header.container .nav-cta { display:none !important; }
+  #app > header.container .menu-toggle { display:grid !important; place-items:center !important; }
+  #app > header.container .mobile-nav.open { display:grid !important; }
+}
+@media (max-width:560px) {
+  #app > header.container .brand img { height:58px !important; max-width:76px !important; }
+  #app > header.container .brand small { font-size:8px !important; letter-spacing:.08em !important; }
+}
